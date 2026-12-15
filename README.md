@@ -2,40 +2,45 @@
 
 [简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
 
-## What did you actually do all year?
+## What have I gotten good at? What might I be overlooking?
 
-You sit down to write your year-end review. After a busy year, you’ve got two lines.
+You explain things to customers, work through problems with colleagues and look up answers on your own. If you use the same keyboard across those apps, your personal dictionary may hold clues about all three.
 
-> Helped roll out the new system.<br>
-> Answered questions from the team.
+**IME Know You** is a skill for AI agents that helps you review your work. Tell your agent about your field, your responsibilities and what you’re trying to achieve. It compares the topics that matter in your role with the words in your dictionary.
 
-What did people keep asking? What did you do about it? Your keyboard might give you a place to start.
-
-**IME Know You** is a skill for AI agents. It groups related words from your exported dictionary, shows their frequencies and asks questions to help you recall specific moments at work and at home. You get a private report and can choose a few words to share as a poster.
+- **What comes naturally now?** Which tasks have you handled often enough to know where things can go wrong?
+- **What deserves a closer look?** Which parts of your job matter to your goals but barely show up in your vocabulary, if at all?
 
 > **Only Sogou Chinese IME is currently supported.** Before you start, [export your Chinese user dictionary](#1-export-your-sogou-chinese-ime-dictionary) as a `.bin` file.
 
-### What were all those questions about?
+### You know what customers paid. Did they come back?
 
-Both conversations below use the same fictional dictionary. The words are translated into English, with their recorded frequencies in parentheses.
+Imagine you run promotions for an online snack shop. You’re also responsible for getting first-time buyers to order again. Here’s a fictional dictionary excerpt translated into English.
 
-> **Assistant** — I found “login” (86), “access” (63) and “screenshot” (41). Were you asking for help or were people coming to you?
+| Responsibility | Words and recorded frequencies |
+| --- | --- |
+| Get promotional pricing right | coupon (96), spend threshold (72), final price (58) |
+| Bring new customers back | repeat purchase (2). No entries for “reorder” or “returning customer.” |
+
+**First, check what you know how to do.**
+
+> **Assistant** — When customers can combine a store coupon with a marketplace coupon, how do you check the price at checkout?
 >
-> **You** — Everyone kept asking where to sign in and who could give them access. I took screenshots of each step, put together a guide and pinned it in the team chat.
+> **You** — I test two carts. One just qualifies for the discount and the other falls a dollar short. Then I compare the prices on the promotion page with what I see at checkout.
 
-Check the pinned post for the date and details. Now you can put something more concrete in your review.
+That answer tells you something specific about your experience. You know where pricing mistakes can happen and how to catch them before a sale goes live.
 
-> I created a step-by-step guide showing the team how to sign in and request access to the new system.
+**Now check what you might be missing.**
 
-### What else kept you busy?
-
-> **Assistant** — Do “boxes” (38), “deposit” (27) and “broadband” (19) remind you of the same thing?
+> **Assistant** — Of the shoppers who used a coupon on their first order during the last sale, how many bought again within 30 days? Where do you usually check that?
 >
-> **You** — Moving! I asked around the office for boxes, chased my landlord for the deposit and booked an internet installation. On the first night I had Wi-Fi before I had a bed.
+> **You** — I always check sales on the day. I’ve never gone back to see who ordered again.
 
-Those conversations involved different people, possibly in different apps. If you used the same keyboard, some of the words may have ended up in the same dictionary. **The dictionary has no timeline. Only you can confirm which events belong in this year’s review.**
+There’s your next step. Pick a promotion that ended at least 30 days ago. Find the first-time buyers who used a coupon and count how many placed another order within 30 days of their first purchase.
 
-[Try it with your own dictionary](#first-review)
+If your answer is “I check that dashboard every week,” move on to another question. **Frequent words don’t establish expertise, and missing words don’t establish neglect.** Check each idea against what you actually do and the results you see.
+
+[Try it with your role and dictionary](#first-review)
 
 ## Install
 
@@ -67,36 +72,39 @@ The illustration below translates the controls into English. The app may show th
 
 Save the exported `.bin` file in a private folder. The prompt below uses `my-dictionary.bin` as the file name.
 
-### 2. Ask your agent
+### 2. Ask your agent to review your work
 
 Open the folder containing your dictionary in your agent. Replace the file name below with yours.
 
 ```text
 Use ime-know-you to analyze ./my-dictionary.bin. Make a private report only.
-Pick one group of words from work and another from everyday life. Show the words and their frequencies.
-Ask one specific question at a time and wait for my answer.
-Help me recall tasks I might leave out of my review and suggest where to check dates and outcomes.
+First confirm my field, role, responsibilities and current goal. Then use my vocabulary to explore two questions.
+
+1. What tasks might I already know well? Show the words and frequencies. Ask how I handled a recent example.
+2. What else matters to my goal but rarely or never appears in my dictionary? Check synonyms and abbreviations too.
+
+Ask one question at a time. Check whether I handle these tasks in other ways before suggesting one action to prioritize.
 ```
 
-The agent checks your data, suggests possible roles, then pauses for you to confirm your industry, role and what you’d like to explore. Correct any guesses that miss the mark. Your question can be about life outside work.
+After checking your dictionary, the agent will ask you to confirm your role. Explain where your responsibilities end so it can focus on the work you own.
 
-> I work in operations. My review is full of phrases like “followed up” and “helped out.” I’d like to remember what I actually did. I’m also curious about what kept me busy outside work.
+> I run promotions for an online snack shop and track repeat purchases. A colleague handles paid ads. What should I look at beyond sales on the day of a promotion?
 
-### 3. Read the report and fill in the story
+### 3. Check the private report
 
-Open `report.html` to see why the agent grouped certain words together and what else might explain them. Mark each interpretation as a match, a partial match or a miss. You can export your corrections.
+Open `report.html` to see the words, frequencies and alternative explanations behind each observation. Mark each interpretation as a match, a partial match or a miss. You can export your corrections.
 
-If a group of words brings back a memory, tell your agent about it and ask a follow-up.
+Here are a few questions for other roles.
 
-| What you want to revisit | What to ask |
+| Your role | What to ask |
 | --- | --- |
-| A memory worth revisiting | Pick a few words that seem unrelated. Ask me if they might come from the same experience. |
-| Work you forget to mention in a review | I wrote “followed up on the project.” Pick a few verbs from my dictionary and ask me what I did and where I might find a record of it. |
-| Expressions that sound like you | Pick out a few phrases I use repeatedly. Keep the original wording. Which ones would my friends recognize? |
+| Product management | I know how to get a feature out the door. Which words suggest I check whether people keep using it? |
+| Sales | I talk about prices and contracts all the time. Do I ever follow up to find out why we lost a deal? |
+| Team leadership | I often assign work and check progress. Which words might help me recall the last time I gave someone specific feedback? |
 
 ### 4. Share one finding if you want to
 
-> Turn the words I picked into a poster. Use only words I’ve cleared for sharing. Leave out names, companies, projects and my job title. Invite my friends to guess the story behind the words.
+> Turn the words I picked into a poster. Use only words I’ve cleared for sharing. Leave out names, companies, projects and my job title. Ask others in my field which step they tend to overlook.
 
 Your agent designs a separate page (`share.html`) and a 900 × 1200 poster (`share.png`). You can share just the image and keep the full story to yourself.
 
@@ -106,12 +114,10 @@ Your agent designs a separate page (`share.html`) and a 900 × 1200 poster (`sha
 - **Converted Sogou dictionaries** should be saved as UTF-8 `.txt` files. Put one word and its non-negative integer frequency on each line, separated by a tab. An optional third column can contain pinyin.
 
 ```text
-login	86
-access	63
-screenshot	41
-boxes	38
-deposit	27
-broadband	19
+coupon	96
+spend threshold	72
+final price	58
+repeat purchase	2
 ```
 
 The dictionary retains a subset of words and frequencies. It cannot reconstruct every keystroke, sentence or date. Counts cannot establish time spent, ability, personality or relationships.
