@@ -8,6 +8,8 @@ You write project updates in one app, text your family in another and look thing
 
 **IME Know You** is a skill for AI agents. It turns your exported dictionary into a private report, grouping related words and showing how often they appear. Then it asks questions only you can answer.
 
+> **Only Sogou Chinese IME is currently supported.** Before you start, [export your Chinese user dictionary](#1-export-your-sogou-chinese-ime-dictionary) as a `.bin` file.
+
 ### Why did I type “hydrangea” so often?
 
 This example uses a fictional dictionary with the words translated into English.
@@ -38,9 +40,9 @@ Start a new session after installation. Your agent needs to support Agent Skills
 
 ## First review
 
-### 1. Export your Sogou IME dictionary
+### 1. Export your Sogou Chinese IME dictionary
 
-Already have a `.bin` file or a [word frequency list](#supported-dictionaries)? Skip to step 2.
+Already have a [supported Sogou dictionary file](#sogou-dictionary-formats)? Skip to step 2.
 
 In Sogou IME settings on macOS, click the **profile icon** at the top left, then open **Dictionary Settings** near the bottom right. In the second row, **Chinese User Dictionary**, click **Export** on the far right.
 
@@ -83,10 +85,10 @@ If a group of words brings back a memory, tell your agent about it and ask a fol
 
 Your agent designs a separate page (`share.html`) and a 900 × 1200 poster (`share.png`). You can share just the image and keep the full story to yourself.
 
-## Supported dictionaries
+## Sogou dictionary formats
 
-- **Sogou IME** exports in the newer `SGPU` format are supported. Convert older `SGSG` files to text first.
-- **Other input methods** can supply a UTF-8 `.txt` file. Put one word and its non-negative integer frequency on each line, separated by a tab. An optional third column can contain pinyin.
+- **Direct import** works with newer Sogou `.bin` exports (`SGPU`). Convert older `SGSG` files to a word frequency list first.
+- **Converted Sogou dictionaries** should be saved as UTF-8 `.txt` files. Put one word and its non-negative integer frequency on each line, separated by a tab. An optional third column can contain pinyin.
 
 ```text
 hydrangea	79

@@ -1,7 +1,7 @@
 {
   "name": "ime-know-you",
   "version": "2.0.0",
-  "description": "An Agent Skill for exploring work vocabulary in Chinese input method dictionaries and creating private reports and shareable posters.",
+  "description": "An AI skill that turns your personal dictionary into a private report and a shareable poster. Currently supports Sogou Chinese IME only.",
   "license": "(PolyForm-Noncommercial-1.0.0 AND GPL-3.0-only)",
   "author": "RAM梓骞",
   "keywords": [
