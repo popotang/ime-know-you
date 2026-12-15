@@ -1,0 +1,13 @@
+{
+  "管理工具": ["OKR", "KPI", "OKRs", "KPIs", "BSC", "360"],
+  "人事招聘": ["HR", "HC", "headcount", "offer", "hiring", "JD", "PIP"],
+  "商业模式": ["SaaS", "PaaS", "IaaS", "BaaS", "FaaS", "ToB", "ToC", "B2B", "B2C"],
+  "产品开发": ["MVP", "POC", "prototype", "demo", "PRD", "FSD"],
+  "代码协作": ["CR", "PR", "MR", "review", "commit", "push", "pull", "branch", "merge", "rebase", "git", "CI", "CD"],
+  "工程术语": ["API", "SDK", "CLI", "GUI", "SPA", "SSR", "CSR", "PWA", "DOM", "CSS", "HTML", "JS", "TS"],
+  "质量测试": ["bug", "issue", "fix", "patch", "hotfix", "release", "deploy", "rollback"],
+  "协同通讯": ["sync", "daily", "standup", "outing", "offsite", "1on1", "retro"],
+  "商业法律": ["NDA", "LOI", "MOU", "SOW", "contract", "agreement", "IP"],
+  "数据财务": ["GMV", "ROI", "RoI", "ARR", "MRR", "CAC", "LTV", "P&L", "EBITDA", "COGS"],
+  "安全认证": ["OAuth", "JWT", "SSO", "IAM", "TLS", "SSL", "HTTPS", "CORS", "XSS", "CSRF"]
+}
