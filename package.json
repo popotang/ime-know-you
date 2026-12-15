@@ -34,6 +34,7 @@
     "dicts/zh-CN/*.json",
     "config/share-brand.json",
     "docs/*.md",
+    "docs/images/sogou-export-macos.png",
     "references/*.md",
     "tests/*.js"
   ],

@@ -22,9 +22,19 @@ You’ll need Node.js 18+ and Python 3. Chrome, Chromium or sharp is only needed
 
 ## First review
 
-**1. Export your dictionary.** In Sogou IME, export your personal dictionary from the dictionary settings. Save the `.bin` file in a private folder. Other input methods can use a [word frequency list](#supported-dictionaries).
+### 1. Export your Sogou IME dictionary
 
-**2. Ask a question.** Open Claude Code or Codex in that folder. Replace the file name below with yours.
+Already have a `.bin` file or a [word frequency list](#supported-dictionaries)? Skip to step 2.
+
+In Sogou IME for macOS, open **搜狗输入法设置 → 我的 → 词库设置** (Settings → My → Dictionary Settings). On the **中文用户词库** (Chinese user dictionary) row, click **导出** (Export), marked by the red arrow.
+
+<img src="docs/images/sogou-export-macos.png" width="536" alt="Sogou IME dictionary settings on macOS. The red arrow points to Export at the right end of the Chinese user dictionary row.">
+
+Save the exported `.bin` file in a private folder. The prompt below uses `my-dictionary.bin` as the file name.
+
+### 2. Ask a question
+
+Open Claude Code or Codex in the folder containing your dictionary. Replace the file name below with yours.
 
 ```text
 Use ime-know-you to analyze ./my-dictionary.bin.
@@ -32,11 +42,15 @@ What signs of engineering work and team coordination show up in my vocabulary?
 Start with a private report only.
 ```
 
-**3. Give the skill some context.** It checks the data quality and suggests up to three possible roles. It then pauses for your industry, role and review goal. Feel free to reject every suggestion.
+### 3. Give the skill some context
+
+It checks the data quality and suggests up to three possible roles. It then pauses for your industry, role and review goal. Feel free to reject every suggestion.
 
 > I’m a product manager at a software company. Most of the engineering terms come from design reviews. Which words in my dictionary relate to talking with customers?
 
-**4. Open your report.** In `report.html`, you can trace each interpretation back to specific words and frequencies, read counterevidence and consider other explanations. Mark each finding as a match, a partial match or a miss, then export your corrections.
+### 4. Open your report
+
+In `report.html`, you can trace each interpretation back to specific words and frequencies, read counterevidence and consider other explanations. Mark each finding as a match, a partial match or a miss, then export your corrections.
 
 ## Try these follow-ups
 

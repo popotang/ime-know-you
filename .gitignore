@@ -5,6 +5,7 @@
 *.html
 *.log
 *.png
+!/docs/images/sogou-export-macos.png
 *.tgz
 *.zip
 /output/
