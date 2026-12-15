@@ -75,10 +75,6 @@ npx skills add popotang/ime-know-you -g -a '*'
 
 **微软、百度、QQ 拼音（Windows）**
 
-<img src="docs/images/export-windows.zh-CN.svg" width="760" alt="Windows 导出路径示意图。微软拼音选择导出自学习词汇，百度拼音选择导出词库，QQ 拼音选择用户词库中的导出。">
-
-上图是路径示意。下方链接可查看对应版本的界面截图。
-
 - **微软拼音**　打开输入法设置 → 词库和自学习 → 导出自学习词汇。请跳过「自定义短语」。[查看截图](https://jingyan.baidu.com/article/afd8f4de7029b975e286e996.html)
 - **百度拼音**　打开工具箱 → 设置属性 → 词库 → 导出词库，保存备份。[查看截图](https://jingyan.baidu.com/article/1876c85234310ac80b1376d6.html)
 - **QQ 拼音**　打开属性设置 → 词库设置，在用户词库管理中点「导出」，选择中文用户词库文本。[查看官方帮助中的「用户词库管理」截图](https://skin.qq.pinyin.cn/help/pinyin05.html)

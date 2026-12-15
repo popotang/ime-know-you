@@ -75,10 +75,6 @@ Choose your input method and save its personal dictionary to a private folder. I
 
 **Microsoft, Baidu and QQ Pinyin on Windows**
 
-<img src="docs/images/export-windows.en.svg" width="760" alt="Windows export paths for Microsoft learned words, Baidu dictionaries and QQ personal dictionaries.">
-
-The diagram uses English labels. The linked screenshots show the original Chinese interfaces.
-
 - **Microsoft Pinyin** — Open IME Settings → Dictionary and Learning → Export Learned Words. Skip Custom Phrases. [Screenshots](https://jingyan.baidu.com/article/afd8f4de7029b975e286e996.html)
 - **Baidu Pinyin** — Open Toolbox → Settings → Dictionary → Export Dictionary and save the backup. [Screenshots](https://jingyan.baidu.com/article/1876c85234310ac80b1376d6.html)
 - **QQ Pinyin** — Open Properties → Dictionary Settings. Under User Dictionary, click Export and save the Chinese text file. [Official help with screenshots](https://skin.qq.pinyin.cn/help/pinyin05.html)
