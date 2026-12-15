@@ -1,6 +1,6 @@
 # IME Know You
 
-[Chinese version](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
+[简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
 
 ## What stories are hiding in the words you type?
 
