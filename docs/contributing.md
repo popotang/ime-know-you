@@ -29,6 +29,10 @@ Tests use synthetic data and need no model account or browser. Use synthetic inp
 
 ## Optional branding · 可选品牌配置
 
+Brand settings grant no commercial rights. See [license terms](../README.md#license).
+
+品牌配置不授予商用权限。请参阅[使用许可](../README.zh-CN.md#使用许可)。
+
 Copy the [brand configuration](../config/share-brand.json) to your working directory. Set `enabled` to true, provide a company or brand name and a call to action, then pass the copy via `--brand-config` when generating both the brief and the poster. QR image paths resolve relative to the configuration file.
 
 将[品牌配置](../config/share-brand.json)复制到工作目录，设置 `enabled` 为 true，填写公司或品牌名和引导语。生成创作素材和分享卡时均通过 `--brand-config` 指向同一份配置。二维码图片路径相对配置文件解析。

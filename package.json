@@ -2,7 +2,7 @@
   "name": "ime-know-you",
   "version": "2.0.0",
   "description": "An Agent Skill for exploring work vocabulary in Chinese input method dictionaries and creating private reports and shareable posters.",
-  "license": "MIT",
+  "license": "(PolyForm-Noncommercial-1.0.0 AND GPL-3.0-only)",
   "author": "RAM梓骞",
   "keywords": [
     "ime",
@@ -23,6 +23,9 @@
     "node": ">=18"
   },
   "files": [
+    "LICENSE",
+    "NOTICE",
+    "LICENSES/GPL-3.0-only",
     "SKILL.md",
     "README.zh-CN.md",
     "assets/*.js",

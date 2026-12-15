@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+# Python adaptation (c) 2026 RAM梓骞. See NOTICE for upstream credits.
+# Licensing notice updated 2026-12-15.
+# Distributed without warranty. See LICENSES/GPL-3.0-only for the license.
 """
 搜狗词库 .bin -> .txt 转换器 (SGPU 新格式)
 参考: imewlconverter 的 SougouBinParser.cs NewParser

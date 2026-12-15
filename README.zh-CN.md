@@ -1,6 +1,6 @@
 # IME Know You
 
-[English](README.md) · [安装](#安装) · [第一次使用](#第一次使用) · [隐私](#隐私)
+[English](README.md) · [安装](#安装) · [第一次使用](#第一次使用) · [隐私](#隐私) · [仅限非商业使用](#使用许可)
 
 ## 从你敲过的字里，重新认识自己
 
@@ -101,4 +101,12 @@ React	42
 
 **私密报告请留给自己。** 分享卡只选用允许公开的素材，自动过滤仍可能漏掉专名。发布前请检查成图，勿分享原始词库、校正记录或整个输出文件夹。
 
-[分析方法](SKILL.md) · [参与开发](docs/contributing.md) · [MIT 许可证](LICENSE) · 搜狗词库解析参考 [imewlconverter](https://github.com/studyzy/imewlconverter)
+## 使用许可
+
+**个人非商业使用免费。** 你可以用它回顾自己的词库、生成私密报告、分享个人卡片。未经另行授权，不得将本 Skill 用于商业目的，包括打包出售、接入付费产品或向客户收费提供分析服务。
+
+本 Skill 采用 [PolyForm Noncommercial 1.0.0](LICENSE)。非商业修改和再分发请遵守协议，分发时请附上许可全文或链接，并保留 [版权声明](NOTICE)。
+
+独立的[搜狗词库转换器](scripts/parsers/sogou_bin_parser.py) 参考了 [imewlconverter](https://github.com/studyzy/imewlconverter)，单独适用 [GPLv3](LICENSES/GPL-3.0-only)，不受上述非商业限制。
+
+[分析方法](SKILL.md) · [参与开发](docs/contributing.md)

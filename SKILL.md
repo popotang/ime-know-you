@@ -1,5 +1,6 @@
 ---
 name: ime-know-you
+license: PolyForm-Noncommercial-1.0.0 (standalone Sogou converter under GPL-3.0-only, see NOTICE)
 description: |
   输入法词库工作语言镜像分析。将搜狗 SGPU .bin 或通用“词\t词频”文本转换为标准化语料，提取行业、职能、英文、人物称呼和主题可见度证据，由 AI 基于证据生成可追溯、可反驳、由用户确认的工作模式洞察，按用户的自查目标独立设计私密报告，再从允许公开的证据中创作分享卡。
 

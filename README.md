@@ -1,6 +1,6 @@
 # IME Know You
 
-[简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy)
+[简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
 
 ## What would your keyboard remember that you’d forget to mention?
 
@@ -102,4 +102,12 @@ Use a dictionary you own or have permission to analyze. Local scripts parse the 
 
 **Keep the private report to yourself.** The poster uses only material selected for sharing. Filters can miss identifying details, so review the finished image before posting. Keep your dictionary, corrections and full output folder private.
 
-[How it works](SKILL.md) · [Contributing](docs/contributing.md) · [MIT license](LICENSE) · Sogou parser based on [imewlconverter](https://github.com/studyzy/imewlconverter)
+## License
+
+**Free for personal, noncommercial use.** Review your own dictionary, generate a private report and share your poster. Commercial use requires separate permission. This includes selling the skill, bundling it with a paid product or charging clients for analyses.
+
+The skill is licensed under [PolyForm Noncommercial 1.0.0](LICENSE). You can modify and redistribute it for noncommercial purposes under those terms. When distributing copies, include the license or its URL and preserve the [required notice](NOTICE).
+
+The standalone [Sogou dictionary converter](scripts/parsers/sogou_bin_parser.py), adapted from [imewlconverter](https://github.com/studyzy/imewlconverter), is separately licensed under [GPLv3](LICENSES/GPL-3.0-only). The noncommercial restriction does not apply to that converter.
+
+[How it works](SKILL.md) · [Contributing](docs/contributing.md)

@@ -1,0 +1,24 @@
+IME Know You
+
+Required Notice: Copyright (c) 2026 RAM梓骞
+
+The IME Know You skill, its documentation and its original analysis and
+rendering tools are licensed under the PolyForm Noncommercial License 1.0.0
+(see LICENSE). Third-party materials retain their respective terms.
+
+Standalone Sogou dictionary converter
+
+scripts/parsers/sogou_bin_parser.py is distributed separately under the
+GNU General Public License v3.0 only (see LICENSES/GPL-3.0-only). The
+noncommercial restriction does not apply to this standalone program.
+It reads SGPU files and writes tab-separated text for use by other tools.
+
+The Python converter adapts the new-format parsing logic and pinyin table
+from imewlconverter's SougouBinParser.cs. The Python implementation uses
+offset-based reads and handles the length-prefixed UTF-16LE word field.
+https://github.com/studyzy/imewlconverter/blob/master/src/ImeWlConverter.Formats/SougouBin/SougouBinParser.cs
+
+Upstream credits from SougouBinParser.cs
+  Sogou-User-Dict-Converter, Copyright h4x3rotab
+  rose, Copyright nopdan
+  GNU General Public License v3.0
