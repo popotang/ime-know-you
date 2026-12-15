@@ -183,7 +183,7 @@ for (const format of ['microsoft','baidu','qq']) {
       shareDesignPath: file('design.svg'), shareOutputPath: file('share.html') };
     const fields = ['claim','status','evidenceLevel','supportingEvidence','counterEvidence','alternativeExplanation','limitations'];
     fs.writeFileSync(opts.reportDesignPath, fields.map(k => '{{insights.0.'+k+'}}').join(' ') +
-      ' {{profile.disclaimer}} {{meta.uniqueEntries}} {{methodology.limitations}} {{feedback.0}} {{exportFeedback}}');
+      ' {{profile.disclaimer}} {{meta.uniqueEntries}} {{methodology.limitations}} {{feedback.0}} {{exportFeedback}} {{people}}');
     const draw = content => fs.writeFileSync(opts.shareDesignPath,
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200"><text>'+content+'</text></svg>');
     const run = () => {
@@ -197,7 +197,13 @@ for (const format of ['microsoft','baidu','qq']) {
     assert.deepEqual(brief.publicWords[0], { word: '需求', freq: presence ? null : 20 });
     assert.doesNotMatch(JSON.stringify(brief), /测试哥/);
     const html = fs.readFileSync(opts.outputPath, 'utf8');
-    if (presence) assert.match(html, /没有可靠词频/);
+    assert.match(html, /分享给他.*测试哥，我用 IME Know You/);
+    assert.doesNotMatch(fs.readFileSync(opts.shareOutputPath, 'utf8'), /测试哥|复制微信文案/);
+    if (presence) {
+      assert.match(html, /没有可靠词频/);
+      assert.match(html, /我的输入法记住了谁/);
+      assert.doesNotMatch(html, /<small>词频|我常提到谁/);
+    }
     else assert.match(html, /需求\(20\)/);
     assert.match(fs.readFileSync(opts.shareOutputPath, 'utf8'), /需求/);
     generate({ ...opts, shareDesignPath: null, shareFallback: true });

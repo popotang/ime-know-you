@@ -21,6 +21,31 @@ def check_style(value):
         raise ValueError("样式只允许本地静态内容")
 
 
+def people_panel(data):
+    candidates = data.get("people", {}).get("candidates", [])
+    if not candidates:
+        return ""
+    presence = data["methodology"].get("quality", {}).get("frequencyMode") == "presence"
+    title = "我的输入法记住了谁？" if presence else "我常提到谁？"
+    note = ("这份词库只有词条，无法判断提及频率。" if presence else
+            "按词库词频从高到低排列。词频无法还原聊天或提及次数。")
+    rows = []
+    for item in candidates:
+        word = escape(item["word"])
+        count = "" if presence else '<small>词频 ' + str(item["freq"]) + '</small>'
+        message = word + "，我用 IME Know You 翻了翻词库，发现连我的输入法都认识你了 😂 你的输入法认识我吗？"
+        rows.append(
+            '<li data-ime-person><div><strong>' + word + '</strong> ' + count + '</div>'
+            '<details><summary aria-label="分享给他，' + word + '">分享给他</summary>'
+            '<textarea readonly rows="4" aria-label="微信文案">' + message + '</textarea>'
+            '<label><input type="checkbox"> 附上项目链接</label> '
+            '<button type="button">复制微信文案</button> <span role="status"></span>'
+            '</details></li>')
+    return ('<details><summary>' + title + '</summary><section data-ime-people><p>' + note +
+            '称呼可能重名或识别有误。认出对方后，只发一句话，别转发整份报告。</p>'
+            '<ul>' + "".join(rows) + '</ul></section></details>')
+
+
 class Report(HTMLParser):
     def __init__(self, data):
         super().__init__(convert_charrefs=False)
@@ -73,9 +98,7 @@ class Report(HTMLParser):
         fields = key.split(".")
         self.used.add(key)
         if key == "people":
-            words = [escape(item["word"]) for item in self.data.get("people", {}).get("candidates", [])]
-            return ("<details><summary>人物称呼候选，仅供本人核对</summary>" +
-                    " · ".join(words) + "</details>") if words else ""
+            return people_panel(self.data)
         if key == "exportFeedback":
             return '<button type="button" data-ime-export>导出我的校正</button>'
         if fields[0] == "feedback" and len(fields) == 2 and fields[1].isdigit():

@@ -121,3 +121,69 @@ test('local feedback continues to work with storage disabled and exports only co
   assert.deepEqual(exported.feedback, { anchor: '不像' });
   assert.doesNotMatch(JSON.stringify(exported), /需求|测试哥|source.txt/);
 });
+
+test('private names are deduplicated, ordered by source frequency and isolated from public output', t => {
+  const { data, options, content, run } = setup(t);
+  fs.appendFileSync(options.wordSource, '老陈\t40\n老陈\t92\n');
+  data.meta.uniqueEntries++;
+  data.people.candidates.push({ word: '老陈' }, { word: '测试哥' });
+  data.privacy.publicWords.push('老陈(92)');
+  data.privacy.publicHeadline = '老陈和测试哥';
+  options.shareBriefPath = options.outputPath + '.json';
+  const html = run(content + '{{people}}');
+  assert.match(html, /<details><summary>我常提到谁？.*老陈<\/strong> <small>词频 92.*测试哥<\/strong> <small>词频 30/);
+  assert.equal(html.match(/<li data-ime-person>/g).length, 2);
+  assert.doesNotMatch(fs.readFileSync(options.shareBriefPath, 'utf8'), /老陈|测试哥|分享给他|你的输入法认识我/);
+  data.people.candidates = [];
+  assert.doesNotMatch(run(content + '{{people}}'), /分享给他|clipboard|我常提到谁/);
+});
+
+test('unverified candidates and fabricated frequencies fail without echoing names', t => {
+  const { data, content, run } = setup(t);
+  for (const item of [null, {}, { word: '  ' }, { word: '老陈' }, { word: '测试哥', freq: 9000 }]) {
+    data.people.candidates = [item];
+    assert.throws(() => run(content + '{{people}}'), e =>
+      /人物候选|people.candidates/.test(e.message) && !/老陈|测试哥/.test(e.message));
+  }
+});
+
+test('WeChat copy uses one preview, optional link and manual fallback without sending anything', async t => {
+  const { data, options, content, run } = setup(t);
+  fs.appendFileSync(options.wordSource, '老陈\t99\n');
+  data.meta.uniqueEntries++;
+  data.people.candidates.push({ word: '老陈' });
+  const html = run(content + '{{people}}');
+  const copied = [];
+  const rows = Array.from(html.matchAll(/<textarea [^>]+>([^<]+)<\/textarea>/g), match => {
+    const preview = { defaultValue: match[1], focus() {}, select() { this.selected = true; } };
+    const control = () => ({ addEventListener(event, fn) { this[event] = fn; } });
+    const ui = { textarea: preview, input: control(), button: control(), '[role="status"]': {} };
+    return { ...ui, querySelector: key => ui[key] };
+  });
+  const document = {
+    currentScript: { dataset: { report: 'review' } },
+    querySelectorAll: selector => selector === '[data-ime-person]' ? rows : [],
+  };
+  const navigator = { clipboard: { writeText: async text => copied.push(text) } };
+  const script = html.match(/<script [^>]*>([\s\S]+)<\/script>/)[1];
+  require('node:vm').runInNewContext(script, { document, navigator });
+  const [first, second] = rows;
+  assert.deepEqual(copied, []);
+  await first.button.click();
+  assert.equal(copied[0], first.textarea.value);
+  assert.match(copied[0], /^老陈，.*IME Know You.*认识我吗？$/);
+  assert.doesNotMatch(copied[0], /测试哥|99|需求|https:|source/);
+  second.input.checked = true;
+  second.input.change();
+  await second.button.click();
+  assert.equal(copied[1], second.textarea.value);
+  assert.match(copied[1], /^测试哥，.*\nhttps:\/\/github.com\/popotang\/ime-know-you$/);
+  second.input.checked = false;
+  second.input.change();
+  assert.doesNotMatch(second.textarea.value, /https:|老陈/);
+  delete navigator.clipboard;
+  await second.button.click();
+  assert.equal(second.textarea.selected, true);
+  assert.match(second['[role="status"]'].textContent, /手动复制/);
+  assert.equal(copied.length, 2);
+});

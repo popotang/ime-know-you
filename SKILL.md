@@ -2,8 +2,8 @@
 name: ime-know-you
 license: PolyForm-Noncommercial-1.0.0 (standalone Sogou converter under GPL-3.0-only, see NOTICE)
 description: |
-  用搜狗拼音、微软拼音、百度拼音或 QQ 拼音的个人词库做工作复盘。自动识别桌面端 .bin、ChsPinyinUDL.dat 和 .txt 导出，结合岗位职责、原词和可用词频，帮助用户核实哪些事做得熟、哪些重要主题可能被忽略。独立设计私密报告和可选分享卡。
-  触发场景包括输入法词库分析、个人词典、自学习词汇、打字习惯、词频分析、输入法工作复盘、搜狗词库、微软拼音自学习词库、百度输入法词库、QQ 拼音用户词库。
+  用搜狗拼音、微软拼音、百度拼音或 QQ 拼音的个人词库做工作复盘。自动识别桌面端 .bin、ChsPinyinUDL.dat 和 .txt 导出，结合岗位职责、原词和可用词频，帮助用户核实哪些事做得熟、哪些重要主题可能被忽略。独立设计私密报告和可选分享卡。私密报告还可以回答“我常提到谁”，为选中的称呼准备一句能发给对方的微信文案。
+  触发场景包括输入法词库分析、个人词典、自学习词汇、打字习惯、词频分析、输入法里常提到的人、输入法工作复盘、搜狗词库、微软拼音自学习词库、百度输入法词库、QQ 拼音用户词库。
 ---
 
 # IME Know You · 输入法词库自查
@@ -89,7 +89,7 @@ Windows 上可用 `py -3` 或指向 Python 3 的 `python`。报告脚本在 Wind
 
 语料质量检查完成后、展示任何分析结果之前，可以问一个可选问题：
 
-> “分析前问一个可选问题：怎么称呼你？你的名字或昵称只用于把你本人从分享内容和公开词中过滤掉，不参与任何分析。可以跳过。”
+> “分析前问一个可选问题：怎么称呼你？你的名字或昵称只用于从候选名单和公开内容中过滤掉你本人，不参与任何分析。可以跳过。”
 
 规则：
 
@@ -148,14 +148,11 @@ node scripts/english_scanner.js <input.txt> --output english.json --min-freq 5
 node scripts/name_detector.js <input.txt> --output people.json --min-freq 30
 ```
 
-输出称为“人物称呼候选”，仅有可靠词频时展示“提及频率区间”。不得使用“核心亲密层、紧密协作层”等关系结论。
+把“我常提到谁？”作为私密报告里可以展开的小发现。先看阶段 7 证据包的 `privatePeopleCandidates.highConfidence`，例如“老陈”“小王”“周老师”。排除本人及其别名、泛称、业务词、项目名和明显误识别。也要核对 `people.json` 中的姓名候选，例如“王小明”。排除仅凭姓氏命中的普通词，有歧义的写法等本人确认后再加入。用户不想看名单或没有合适称呼时跳过。
 
-未经用户确认的人物候选：
-
-- 默认在私密报告中折叠；
-- 不参与岗位推理；
-- 不进入分享卡；
-- 不用于推断亲属、上下级或公司关系。
+- 有词频时按原词的词库词频排列。默认筛选词频至少 30 的称呼。同名可能对应多人，同一人可能有多种叫法，保留不同原词，不合并计数。词频无法还原提及次数、聊天次数或最近联系时间。
+- 只有词条时改问“我的输入法记住了谁？”，不做频次判断或排名。
+- 不推断身份、亲疏或组织关系，不用作工作结论。所有称呼和变体都要从公开素材中过滤。
 
 ## 阶段 7：岗位候选与用户确认
 
@@ -281,7 +278,7 @@ node scripts/topic_visibility_scanner.js <input.txt> --topics topics.json --matc
 
 从 `dataQuality` 原样复制 `methodology.quality`。presence 模式中，支持证据、信号、语言分组、主题命中和公开词全部使用原词，禁止填写词频。
 
-按 [报告数据约定](docs/report-contract.md) 生成 `data.json`。所有观察项从证据包和主题扫描结果获得。称呼及变体放入敏感词数组。陌生人名、项目名和内部信息不进入公开词或公开洞察。明确哪些材料允许公开，拿不准就省略。
+按 [报告数据约定](docs/report-contract.md) 生成 `data.json`。所有观察项从证据包和主题扫描结果获得。把阶段 6 筛选的原词逐个写入 `people.candidates`，每项只需 `word`。本人、候选及需排除的其他称呼和变体放入 `privacy.sensitiveWords`。陌生人名、项目名和内部信息不进入公开词或公开洞察。明确哪些材料允许公开，拿不准就省略。
 
 ```bash
 node scripts/generate_report.js --data data.json --word-source parsed.txt --validate
@@ -293,7 +290,9 @@ node scripts/generate_report.js --data data.json --word-source parsed.txt --vali
 
 阅读 [分析方法与验收](references/private-report.md)，结合自查目标、证据强度和用户偏好，从空白页面开始设计。由你决定叙事、章节、详略、字体、色彩、图形及交互位置。没有固定章节、必画的图表或统一视觉风格。不要为了整齐补齐没有依据的内容。
 
-根据 [设计接口](docs/report-contract.md) 写本次专属的 `report-design.html`，用数据引用呈现证据，让本人能逐条校正和导出。生成后对照质量要求复核，必要时修改设计稿并重跑。
+根据 [设计接口](docs/report-contract.md) 写本次专属的 `report-design.html`，用数据引用呈现证据，让本人能逐条校正和导出。有候选时，在合适位置单独插入一次 `{{people}}`。生成器会提供折叠名单和每人独立的「分享给他」入口。沿用本次设计的视觉风格，不要手写名单或脚本。
+
+交付时提醒用户先认人，再预览、复制一句微信文案，按需勾选项目链接。只把这句话私发给对方，绝不自动发送。文案与公开分享卡分开。生成后对照质量要求复核，必要时修改设计稿并重跑。
 
 ```bash
 node scripts/generate_report.js --data data.json --word-source parsed.txt \
@@ -324,7 +323,7 @@ node scripts/render_share_image.js share.html share.png --sharp
 
 第二条命令使用可选的 sharp 模块。没有 sharp 且允许使用 Chrome/Chromium 时可去掉 `--sharp`。按照制作与验收清单检查成品，调整后重跑。不要因设计稿校验失败自动换模板。仅在用户指定旧版或无法完成自主设计时，明确说明原因，用 `--share-fallback` 替代 `--share-design design.svg` 并使用 Chrome 渲染。
 
-保留原始素材和本次设计稿供用户修改。分享内容禁止人物、关系、路径、未公开或已否定的洞察、虚构数据、人格或能力评分、岗位胜任力和人口排名。
+保留原始素材和本次设计稿供用户修改。公开分享卡禁止人物、关系、路径、未公开或已否定的洞察、虚构数据、人格或能力评分、岗位胜任力和人口排名。
 
 ## 用户沟通
 

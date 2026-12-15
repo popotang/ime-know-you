@@ -11,6 +11,8 @@ You explain things to customers, work through problems with colleagues and look 
 - **What comes naturally now?** Which tasks have you handled often enough to know where things can go wrong?
 - **What deserves a closer look?** Which parts of your job matter to your goals but barely show up in your vocabulary, if at all?
 
+And for fun, [whose names has your keyboard learned?](#whose-names-has-my-keyboard-learned) Pick a familiar name and ask if their keyboard knows yours.
+
 > Supports selected desktop exports from **Sogou, Microsoft, Baidu and QQ Pinyin**. [See how to export your dictionary](#1-export-your-personal-dictionary)
 
 ### You know what customers paid. Did they come back?
@@ -118,6 +120,16 @@ Here are a few questions for other roles.
 | Product management | I know how to get a feature out the door. Which words suggest I check whether people keep using it? |
 | Sales | I talk about prices and contracts all the time. Do I ever follow up to find out why we lost a deal? |
 | Team leadership | I often assign work and check progress. Which words might help me recall the last time I gave someone specific feedback? |
+
+#### Whose names has my keyboard learned?
+
+Imagine seeing a friend’s nickname outrank “meeting” in your dictionary. When the private report finds possible names, expand the list and check who comes to mind. Choose the share option beside a name to preview a WeChat message. Here’s a translated example.
+
+> Hey Chen, I checked my dictionary with IME Know You and even my keyboard knows you 😂 Does yours know me?
+
+Copy the message and paste it into your chat. You can include the project link. Other names, frequencies and the report stay out of the message. You decide whether to send it.
+
+A nickname can refer to several people. Its frequency can’t tell you how many times you mentioned someone. Microsoft and Baidu exports show which names appear without ranking them.
 
 ### 4. Share one finding if you want to
 

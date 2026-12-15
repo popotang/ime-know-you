@@ -18,7 +18,7 @@
 - `signals.industries` 和 `signals.functions` 是数组。每项含 `name`、`strength`（扫描器的 relativeStrength，范围 0–100）、`evidenceLevel`、`evidence`（词频标签数组）。可选 `languageMap.groups` 按 name 分组，items 为词频标签数组。
 - `opportunities` 为主题数组。每项含 `topic`、`visibilityLevel`（visible、partial、low）、`evidenceLevel`、`observedTerms`、`unseenTerms`、`limitation`。两个 terms 字段都是数组。观察项只引用实际词条，推荐用 exact 模式生成可直接核对的词频。可加 `reflectionQuestion` 和 `action`。
 - `actions` 为行动数组，每项含 `title` 和 `detail`。无相关主题或行动时相应数组可为空。
-- 可选 `people.candidates` 为带 word 的对象数组。只纳入私密候选，所有需要排除的写法都加入 `privacy.sensitiveWords`。
+- 可选 `people.candidates` 为原词对象数组，如 `[{"word":"老陈"},{"word":"周老师"}]`。生成器按词库核对原词，去重并取回词频。手填的 `freq` 必须与词库一致。候选自动从公开素材中过滤，其他写法也要加入 `privacy.sensitiveWords`。
 - `privacy.publicWords` 为允许公开的词频标签数组，默认空。公开岗位、文案和称号分别取 `publicRole`、`publicHeadline`、`publicTitle`。用 `showPublicTitle: false` 禁用称号。只选用 public 为 true 的推断或确认项，指定 `publicInsightIds` 时再取交集，空数组关闭全部洞察。
 - `methodology.quality` 取证据包的 dataQuality，`methodology.limitations` 为非空字符串数组。
 
@@ -34,6 +34,10 @@
 | 每条洞察（将 0 换为相应下标） | `{{insights.0.claim}}`、`{{insights.0.status}}`、`{{insights.0.evidenceLevel}}`、`{{insights.0.supportingEvidence}}`、`{{insights.0.counterEvidence}}`、`{{insights.0.alternativeExplanation}}`、`{{insights.0.limitations}}`、`{{feedback.0}}` |
 | 按需选用 | `{{profile.role.label}}`、`{{signals.functions.0.strength}}`、`{{opportunities.0.limitation}}`、`{{actions.0.detail}}` 等 |
 | 人物候选 | 仅 `{{people}}`，自动折叠，无候选时省略 |
+
+将 `{{people}}` 单独放在允许块级内容的容器中。词频可用时按词频降序列出称呼，只有词条时按字面排序。可用 `[data-ime-people]` 和 `[data-ime-person]` 调整样式。给长称呼、可选链接和复制提示留空间。
+
+「分享给他」展开当前称呼的微信文案预览，点击「复制微信文案」才写入剪贴板。文案只含当前称呼、技能名和问句，勾选后附上固定的项目地址。剪贴板不可用时提示手动复制。不会联系微信、发起网络请求或把名单写入校正记录。
 
 禁止引用 privacy、源文件路径和人物原始记录。若使用主题、角色或图形，请在相邻正文中说明相应局限。程序可核对字段和词频，文案、可读性与图形比例由作者复核。
 

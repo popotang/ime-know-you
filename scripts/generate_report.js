@@ -40,6 +40,13 @@ function validateSchema(data) {
   need(data.signals && Array.isArray(data.signals.industries) && Array.isArray(data.signals.functions), '缺 signals.industries/functions');
   need(Array.isArray(data.opportunities), 'opportunities 必须是数组');
   need(Array.isArray(data.actions), 'actions 必须是数组');
+  if (data.people?.candidates !== undefined) {
+    const people = data.people.candidates;
+    need(Array.isArray(people) && people.every(item =>
+      typeof item?.word === 'string' && item.word.trim() && item.word === item.word.trim() &&
+      (item.freq == null || (Number.isSafeInteger(item.freq) && item.freq >= 0))),
+    'people.candidates 必须是含原词和可选词频的数组');
+  }
   need(data.privacy && Array.isArray(data.privacy.publicWords), '缺 privacy.publicWords');
   need(data.privacy?.publicRole == null || typeof data.privacy.publicRole === 'string', 'privacy.publicRole 必须是字符串');
   need(data.privacy?.publicInsightIds == null || Array.isArray(data.privacy.publicInsightIds), 'privacy.publicInsightIds 必须是数组');
@@ -96,14 +103,20 @@ function parseTag(tag) {
 
 function validateEvidenceWords(data, wordSource) {
   const corpus = loadCorpus(wordSource);
-  const wordMap = toWordMap(corpus);
+  return checkEvidence(data, corpus, toWordMap(corpus));
+}
+
+function checkEvidence(data, corpus, wordMap) {
   const errors = [];
   if (data.meta?.uniqueEntries !== corpus.quality.uniqueEntries) errors.push('去重词条数与词库不符');
   const mode = corpus.quality.frequencyMode;
   const declared = data.methodology?.quality?.frequencyMode ?? 'frequency';
   if (declared !== mode) errors.push('报告的 methodology.quality.frequencyMode 与原始词库模式不一致');
-  if (mode === 'presence' && data.people?.candidates?.some(item => item.freq != null)) {
-    errors.push('词条覆盖模式不能提供人物频次');
+  for (const item of data.people?.candidates || []) {
+    const entry = wordMap.get(item.word);
+    if (!entry) errors.push('人物候选不在词库');
+    else if (mode === 'presence' && item.freq != null) errors.push('词条覆盖模式不能提供人物频次');
+    else if (item.freq != null && entry.freq !== item.freq) errors.push('人物候选词频与词库不符');
   }
   const tags = [];
   (data.insights || []).forEach((item) => tags.push(...(item.supportingEvidence || [])));
@@ -167,7 +180,16 @@ function generate({ dataPath, outputPath, reportDesignPath, validate = false, sh
   shareBriefPath, shareDesignPath, shareFallback = false }) {
   const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   const errors = validateSchema(data);
-  if (wordSource && !errors.length) errors.push(...validateEvidenceWords(data, wordSource));
+  if (wordSource && !errors.length) {
+    const corpus = loadCorpus(wordSource);
+    const wordMap = toWordMap(corpus);
+    errors.push(...checkEvidence(data, corpus, wordMap));
+    if (!errors.length && data.people?.candidates) {
+      const words = new Set(data.people.candidates.map(item => item.word));
+      data.people.candidates = Array.from(words, word => ({ word, freq: wordMap.get(word).freq }))
+        .sort((a, b) => (b.freq ?? 0) - (a.freq ?? 0) || a.word.localeCompare(b.word, 'zh-CN'));
+    }
+  }
   if (errors.length) throw new Error(`报告数据校验失败：\n${errors.map((item) => `- ${item}`).join('\n')}`);
   if (data.methodology.quality?.frequencyMode === 'presence') {
     const note = '本次仅分析词条覆盖，没有可靠词频，无法判断使用次数。';

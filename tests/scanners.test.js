@@ -99,3 +99,10 @@ test('normal CLI summaries do not print candidate names or individual words', t 
     assert.doesNotMatch(result.stdout, /测试哥|PrivateToken|哈哈哈哈|部署/);
   }
 });
+
+test('private candidates include surname nicknames but skip generic titles and work terms', () => {
+  const file = fixture('老陈\t102\n小王\t98\n周老师\t75\n小于\t110\n副总\t80\n销售汇总\t90\nAlex哥\t72\n王五\t66\n');
+  const people = buildEvidenceBundle(file).privatePeopleCandidates;
+  assert.deepEqual(people.highConfidence.map(item => item.word), ['老陈', '小王', '周老师', 'Alex哥']);
+  assert.equal(people.lowConfidenceCount, 1);
+});
