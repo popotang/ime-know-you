@@ -1,26 +1,24 @@
 # IME Know You
 
-[简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
+[Chinese version](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
 
-## What would your keyboard remember that you’d forget to mention?
+## What stories are hiding in the words you type?
 
-Your weekly updates, messages to family and late-night searches live in different apps. You may have typed them all with the same Chinese input method.
+You write project updates in one app, text your family in another and look things up in a browser. If you use the same Chinese keyboard across all three, its personal dictionary can hold traces of all of them.
 
-Put those words together and you get a personal history of sorts. Some of it would make it into a bio. Some of it might never occur to you to mention.
+**IME Know You** is a skill for AI agents. It turns your exported dictionary into a private report, grouping related words and showing how often they appear. Then it asks questions only you can answer.
 
-**IME Know You** is an Agent Skill that turns an exported Chinese input method dictionary into a private report. It finds groups of words worth revisiting, shows their recorded frequencies and asks questions to help you remember the stories behind them. You can start without writing a bio or collecting chat logs.
+### Why did I type “hydrangea” so often?
 
-### Would you put “plant cuttings” in your bio?
+This example uses a fictional dictionary with the words translated into English.
 
-Here’s an illustrative conversation based on a synthetic dictionary.
-
-> **AI**　I found 需求 (requirements), 原型 (prototypes) and 排期 (scheduling). But three other words caught my eye. 绣球 (hydrangeas) came up 79 times, 换盆 (repotting) 53 times and 扦插 (plant cuttings) 42 times. How did hydrangeas become part of your life?
+> **Assistant** — I found “hydrangea” (79), “repotting” (53) and “cuttings” (42) in your dictionary. Do you grow hydrangeas?
 >
-> **You**　They’re my mum’s. She sends me photos and I look things up for her. Come to think of it, so many of our conversations started with those pots on her balcony.
+> **You** — I don’t even have a garden. My mom grows hydrangeas on her balcony. She’d send me a photo whenever a leaf turned yellow, and I’d look up what to do. I think that’s how half our conversations started.
 
-**Your keyboard remembered “plant cuttings.” You remembered your mum’s balcony.**
+**Your keyboard remembered “hydrangea.” You remembered your mom’s balcony.**
 
-Which word would make you pause? [Already installed? Try the first prompt.](#2-ask-your-agent)
+[Try it with your own dictionary](#first-review)
 
 ## Install
 
@@ -44,9 +42,11 @@ Start a new session after installation. Your agent needs to support Agent Skills
 
 Already have a `.bin` file or a [word frequency list](#supported-dictionaries)? Skip to step 2.
 
-In Sogou IME for macOS, open **搜狗输入法设置 → 我的 → 词库设置** (Settings → My → Dictionary Settings). On the **中文用户词库** (Chinese user dictionary) row, click **导出** (Export), marked by the red arrow.
+In Sogou IME settings on macOS, click the **profile icon** at the top left, then open **Dictionary Settings** near the bottom right. In the second row, **Chinese User Dictionary**, click **Export** on the far right.
 
-<img src="docs/images/sogou-export-macos.png" width="536" alt="Sogou IME dictionary settings on macOS. The red arrow points to Export at the right end of the Chinese user dictionary row.">
+The illustration below translates the controls into English. The app may show them in Chinese.
+
+<img src="docs/images/sogou-export-macos.en.png" width="640" alt="English guide to the Sogou dictionary dialog. The red arrow points to Export, the last button in the second row.">
 
 Save the exported `.bin` file in a private folder. The prompt below uses `my-dictionary.bin` as the file name.
 
@@ -56,14 +56,14 @@ Open the folder containing your dictionary in your agent. Replace the file name 
 
 ```text
 Use ime-know-you to analyze ./my-dictionary.bin. Make a private report only.
-Find groups of words I type often but might leave out of a self-introduction.
-Look at work and life outside it. Show the words and their recorded frequencies.
+Find words I often type but rarely think to mention when I introduce myself.
+Group them by theme across work and everyday life. Show each word and its count.
 When several explanations fit, ask me about the story behind the words.
 ```
 
 The agent checks your data, suggests possible roles, then pauses for you to confirm your industry, role and what you’d like to explore. Correct any guesses that miss the mark. Your question can be about life outside work.
 
-> I work in product. I know the work terms well. I’m more curious about interests I once spent time learning about but hardly mention anymore.
+> I’m a product manager. I recognize the work jargon. Can you find any hobbies I used to read up on but rarely talk about these days?
 
 ### 3. Read the report and fill in the story
 
@@ -89,9 +89,9 @@ Your agent designs a separate page (`share.html`) and a 900 × 1200 poster (`sha
 - **Other input methods** can supply a UTF-8 `.txt` file. Put one word and its non-negative integer frequency on each line, separated by a tab. An optional third column can contain pinyin.
 
 ```text
-需求评审	128
-部署	86
-React	42
+hydrangea	79
+repotting	53
+cuttings	42
 ```
 
 The dictionary retains a subset of words and frequencies. It cannot reconstruct every keystroke, sentence or date. Counts cannot establish time spent, ability, personality or relationships.
