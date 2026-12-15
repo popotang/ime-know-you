@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
 
+Where would you look for the fullest picture of your day-to-day life? Your ERP system? WeChat? Feishu?
+
+**It might be in the keyboard you use every day.**
+
 ## After all this time, what am I good at? What have I overlooked?
 
 **Review your work through the words your keyboard has learned.**
