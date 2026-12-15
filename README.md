@@ -4,21 +4,25 @@
 
 **What does your keyboard remember about your work?**
 
-IME Know You is a **Claude Code and Codex skill** that turns your Chinese input method dictionary into a private review of the language you use at work. It looks at recurring words, technical terms and English abbreviations. You can also turn one finding into a poster to share.
+IME Know You is an Agent Skill that turns your Chinese input method dictionary into a private review of the language you use at work. It looks at recurring words, technical terms and English abbreviations. You can also turn one finding into a poster to share.
 
 Suppose your dictionary includes 架构 (architecture), 部署 (deployment), 排期 (scheduling) and 评审 (review). Did those terms come from writing code or reviewing engineering plans? Ask the skill to show the evidence for each explanation, then decide which fits your experience.
 
 ## Install
 
-Run this once in your terminal to install the skill for Claude Code and Codex.
+Run the following command in your terminal and choose your agents when prompted. The `-g` flag makes the skill available across projects.
 
 ```bash
-npx skills add popotang/ime-know-you -g -a claude-code -a codex
+npx skills add popotang/ime-know-you -g
 ```
 
-If you use just one client, keep only its flag, either `-a claude-code` or `-a codex`. Start a new session after installation.
+To install for [all agents that support global installation](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), use this command instead.
 
-You’ll need Node.js 18+ and Python 3. Chrome, Chromium or sharp is only needed for PNG export.
+```bash
+npx skills add popotang/ime-know-you -g -a '*'
+```
+
+Start a new session after installation. Your agent needs to support Agent Skills, read and write local files, and run Node.js 18+ and Python 3 scripts. Only PNG export requires Chrome, Chromium or sharp.
 
 ## First review
 
@@ -34,7 +38,7 @@ Save the exported `.bin` file in a private folder. The prompt below uses `my-dic
 
 ### 2. Ask a question
 
-Open Claude Code or Codex in the folder containing your dictionary. Replace the file name below with yours.
+Open the folder containing your dictionary in your agent. Replace the file name below with yours.
 
 ```text
 Use ime-know-you to analyze ./my-dictionary.bin.

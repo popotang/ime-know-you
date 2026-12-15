@@ -4,21 +4,25 @@
 
 **你的输入法记住了哪些工作细节？**
 
-IME Know You 是一个适用于 **Claude Code 和 Codex** 的 Skill。给它一份中文输入法个人词库，它会从常用词、英文缩写和专业术语中找出与你工作相关的线索，生成一份私密报告。想分享时，还可以把其中一个发现做成海报。
+IME Know You 是一个分析中文输入法个人词库的 Agent Skill。它会从常用词、英文缩写和专业术语中找出与你工作相关的线索，生成一份私密报告。想分享时，还可以把其中一个发现做成海报。
 
 比如，你的词库里同时出现了「架构」「部署」「排期」「评审」。这些词是你亲自写代码时用的，还是参与方案评审时用的？你可以让 AI 摆出两种解释的依据，再结合自己的经历判断。
 
 ## 安装
 
-在终端运行一次，安装到 Claude Code 和 Codex。
+在终端运行下面的命令，按提示选择你使用的 Agent。加上 `-g` 后，在不同文件夹里都可以使用这个 Skill。
 
 ```bash
-npx skills add popotang/ime-know-you -g -a claude-code -a codex
+npx skills add popotang/ime-know-you -g
 ```
 
-只用其中一个客户端时，保留对应的 `-a claude-code` 或 `-a codex` 即可。安装后新开一个会话。
+如果想一次装到[所有支持全局安装的 Agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)，改用下面这条命令。
 
-运行需要 Node.js 18+ 和 Python 3。只有导出 PNG 时才需要 Chrome、Chromium 或 sharp。
+```bash
+npx skills add popotang/ime-know-you -g -a '*'
+```
+
+安装后新开一个会话。你的 Agent 需要支持 Agent Skills，能读写本地文件，并能运行 Node.js 18+ 和 Python 3 脚本。只有导出 PNG 时才需要 Chrome、Chromium 或 sharp。
 
 ## 第一次使用
 
@@ -34,7 +38,7 @@ npx skills add popotang/ime-know-you -g -a claude-code -a codex
 
 ### 2. 用一句话开始
 
-在存放词库的文件夹中打开 Claude Code 或 Codex，把下面的文件名换成你的。
+用你的 Agent 打开存放词库的文件夹，把下面的文件名换成你的。
 
 ```text
 用 ime-know-you 分析 ./我的词库.bin，看看我的工作里有哪些技术和团队协作的痕迹。

@@ -1,7 +1,7 @@
 {
   "name": "ime-know-you",
   "version": "2.0.0",
-  "description": "Evidence-grounded IME work-language analysis skill for Claude Code and Codex",
+  "description": "An Agent Skill for exploring work vocabulary in Chinese input method dictionaries and creating private reports and shareable posters.",
   "license": "MIT",
   "author": "RAM梓骞",
   "keywords": [
@@ -9,8 +9,8 @@
     "sogou",
     "input-method",
     "word-library",
-    "claude-code",
-    "codex",
+    "agent-skills",
+    "personal-analytics",
     "skill"
   ],
   "scripts": {
