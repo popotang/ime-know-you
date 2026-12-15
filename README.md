@@ -6,33 +6,13 @@
 
 **Review your work through the words your keyboard has learned.**
 
-Install **IME Know You** in your AI agent, export your personal dictionary and tell the agent what you do and what you want to improve. It uses your everyday vocabulary to help you put your strengths into words and spot important topics you rarely mention.
+Install **IME Know You**, export your personal dictionary and ask your AI agent for a review.
 
-> Supports selected desktop exports from **Sogou, Microsoft, Baidu and QQ Pinyin**. [See how to export your dictionary](#1-export-your-personal-dictionary)
-
-### How many drafts come after “final”?
-
-`Proposal.docx` → `Proposal_final.docx` → `Proposal_final_one_more_change.docx`
-
-Imagine you turn feedback from several colleagues into one proposal. You’d like to cut down on rewrites. Here’s how a review might go, using a fictional dictionary with the terms translated into English.
-
-> **Assistant** — “Revise,” “confirm” and “final draft” come up a lot. What did you do the last time two reviewers asked for opposite changes?
+> Based on the words I use and the work I do, what have I gotten good at in my field?
 >
-> **You** — One wanted it shorter. The other wanted every detail kept in. I asked how they’d use it. One needed a decision at a meeting. The other needed instructions. So I put the decision on the first page and the steps in an appendix.
+> What deserves more attention than I give it? What might I have missed entirely?
 
-Now you can name the skill behind that one line in your weekly update. **When reviewers disagree, you find out what each person needs to do with the document.**
-
-> **Assistant** — Your dictionary gives “final draft” a frequency of 58 and “first draft” just 2. When did you ask the reviewers how they’d use the proposal?
->
-> **You** — Three drafts in. If I’d known there were two audiences, I’d have split it up from the start.
-
-That gives you a question for your next assignment.
-
-**“Who will read this, and what do you want them to do next?”**
-
-Maybe you already ask that in person before every draft. Tell your agent and it can explore another possibility. Your dictionary suggests questions. Your experience tells you which ones matter.
-
-[Try it with your dictionary](#first-review) · [Whose names has your keyboard learned?](#whose-names-has-my-keyboard-learned)
+Supports selected desktop exports from **Sogou, Microsoft, Baidu and QQ Pinyin**. [See how to export your dictionary](#1-export-your-personal-dictionary) · [Whose names has my keyboard learned?](#whose-names-has-my-keyboard-learned)
 
 ## Install
 
@@ -82,18 +62,10 @@ Use a personal export. Public vocabulary packs, mobile backups and custom phrase
 Open the folder containing the export in your agent. Replace `my-dictionary.bin` with your file name, such as `ChsPinyinUDL.dat`. The skill detects the format from the contents. You can keep the original extension.
 
 ```text
-Use ime-know-you to analyze ./my-dictionary.bin. Make a private report only.
-First confirm my field, role, responsibilities and current goal. Then use my vocabulary to explore two questions.
-
-1. What tasks might I already know well? Show the words, including frequencies only when available. Ask how I handled a recent example.
-2. What else matters to my goal but rarely or never appears in my dictionary? Check synonyms and abbreviations too.
-
-Ask one question at a time. Check whether I handle these tasks in other ways before suggesting one action to prioritize.
+Use ime-know-you to analyze ./my-dictionary.bin. Create a private report only.
+Ask about my field, responsibilities and goals. Use my vocabulary to explore what I know well and what I might be overlooking.
+Show me the words behind each observation and ask how I handle the work in practice.
 ```
-
-After checking your dictionary, the agent will ask you to confirm your role. Explain where your responsibilities end so it can focus on the work you own.
-
-> I turn feedback from several colleagues into a proposal. The project lead makes the final call. I’d like fewer rewrites. What should I clarify before I start drafting?
 
 ### 3. Check the private report
 
@@ -132,10 +104,9 @@ Your agent designs a separate page (`share.html`) and a 900 × 1200 poster (`sha
 - **Existing frequency lists** can be UTF-8 `.txt` or `.tsv` files. Separate each word and its non-negative integer frequency with a tab. An optional third column can contain pinyin. This excerpt only illustrates the format. With fewer than 30 distinct words, expect a limited report explaining what remains uncertain.
 
 ```text
-revise	96
-confirm	72
-final draft	58
-first draft	2
+communication	96
+progress	72
+feedback	38
 ```
 
 The dictionary retains a subset of words and frequencies. It cannot reconstruct every keystroke, sentence or date. Counts cannot establish time spent, ability, personality or relationships.
