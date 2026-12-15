@@ -2,11 +2,11 @@
 
 [简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
 
-## What comes naturally to you now? What might you be overlooking?
+## After all this time, what am I good at? What have I overlooked?
 
-Sometimes your best work gets buried in a line like “Revised the proposal based on feedback.”
+**Review your work through the words your keyboard has learned.**
 
-**IME Know You** is a skill that helps your AI agent explore those questions using your input method’s personal dictionary. Tell it what you’re responsible for and what you want to improve. It looks for clues in everyday words, including topics that matter to your work but rarely come up in your vocabulary.
+Install **IME Know You** in your AI agent, export your personal dictionary and tell the agent what you do and what you want to improve. It uses your everyday vocabulary to help you put your strengths into words and spot important topics you rarely mention.
 
 > Supports selected desktop exports from **Sogou, Microsoft, Baidu and QQ Pinyin**. [See how to export your dictionary](#1-export-your-personal-dictionary)
 
