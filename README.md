@@ -111,6 +111,8 @@ After checking your dictionary, the agent will ask you to confirm your role. Exp
 
 ### 3. Check the private report
 
+Your agent designs the report around your responsibilities and what it finds. In sales, a pricing review might look like a quote with margin notes. A review of lost deals might start by asking what you said the last time a customer told you they needed to think it over.
+
 Open `report.html` to see the words and alternative explanations behind each observation. Mark each interpretation as a match, a partial match or a miss. You can export your corrections.
 
 Here are a few questions for other roles.
