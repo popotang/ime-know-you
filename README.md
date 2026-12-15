@@ -2,23 +2,38 @@
 
 [简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
 
-## What stories are hiding in the words you type?
+## What did you actually do all year?
 
-You write project updates in one app, text your family in another and look things up in a browser. If you use the same Chinese keyboard across all three, its personal dictionary can hold traces of all of them.
+You sit down to write your year-end review. After a busy year, you’ve got two lines.
 
-**IME Know You** is a skill for AI agents. It turns your exported dictionary into a private report, grouping related words and showing how often they appear. Then it asks questions only you can answer.
+> Helped roll out the new system.<br>
+> Answered questions from the team.
+
+What did people keep asking? What did you do about it? Your keyboard might give you a place to start.
+
+**IME Know You** is a skill for AI agents. It groups related words from your exported dictionary, shows their frequencies and asks questions to help you recall specific moments at work and at home. You get a private report and can choose a few words to share as a poster.
 
 > **Only Sogou Chinese IME is currently supported.** Before you start, [export your Chinese user dictionary](#1-export-your-sogou-chinese-ime-dictionary) as a `.bin` file.
 
-### Why did I type “hydrangea” so often?
+### What were all those questions about?
 
-This example uses a fictional dictionary with the words translated into English.
+Both conversations below use the same fictional dictionary. The words are translated into English, with their recorded frequencies in parentheses.
 
-> **Assistant** — I found “hydrangea” (79), “repotting” (53) and “cuttings” (42) in your dictionary. Do you grow hydrangeas?
+> **Assistant** — I found “login” (86), “access” (63) and “screenshot” (41). Were you asking for help or were people coming to you?
 >
-> **You** — I don’t even have a garden. My mom grows hydrangeas on her balcony. She’d send me a photo whenever a leaf turned yellow, and I’d look up what to do. I think that’s how half our conversations started.
+> **You** — Everyone kept asking where to sign in and who could give them access. I took screenshots of each step, put together a guide and pinned it in the team chat.
 
-**Your keyboard remembered “hydrangea.” You remembered your mom’s balcony.**
+Check the pinned post for the date and details. Now you can put something more concrete in your review.
+
+> I created a step-by-step guide showing the team how to sign in and request access to the new system.
+
+### What else kept you busy?
+
+> **Assistant** — Do “boxes” (38), “deposit” (27) and “broadband” (19) remind you of the same thing?
+>
+> **You** — Moving! I asked around the office for boxes, chased my landlord for the deposit and booked an internet installation. On the first night I had Wi-Fi before I had a bed.
+
+Those conversations involved different people, possibly in different apps. If you used the same keyboard, some of the words may have ended up in the same dictionary. **The dictionary has no timeline. Only you can confirm which events belong in this year’s review.**
 
 [Try it with your own dictionary](#first-review)
 
@@ -58,14 +73,14 @@ Open the folder containing your dictionary in your agent. Replace the file name 
 
 ```text
 Use ime-know-you to analyze ./my-dictionary.bin. Make a private report only.
-Find words I often type but rarely think to mention when I introduce myself.
-Group them by theme across work and everyday life. Show each word and its count.
-When several explanations fit, ask me about the story behind the words.
+Pick one group of words from work and another from everyday life. Show the words and their frequencies.
+Ask one specific question at a time and wait for my answer.
+Help me recall tasks I might leave out of my review and suggest where to check dates and outcomes.
 ```
 
 The agent checks your data, suggests possible roles, then pauses for you to confirm your industry, role and what you’d like to explore. Correct any guesses that miss the mark. Your question can be about life outside work.
 
-> I’m a product manager. I recognize the work jargon. Can you find any hobbies I used to read up on but rarely talk about these days?
+> I work in operations. My review is full of phrases like “followed up” and “helped out.” I’d like to remember what I actually did. I’m also curious about what kept me busy outside work.
 
 ### 3. Read the report and fill in the story
 
@@ -76,7 +91,7 @@ If a group of words brings back a memory, tell your agent about it and ask a fol
 | What you want to revisit | What to ask |
 | --- | --- |
 | A memory worth revisiting | Pick a few words that seem unrelated. Ask me if they might come from the same experience. |
-| Work you forget to mention in a review | I remember the launch. Which words might jog my memory about what I did before and after it? Give me questions I can check against my notes. |
+| Work you forget to mention in a review | I wrote “followed up on the project.” Pick a few verbs from my dictionary and ask me what I did and where I might find a record of it. |
 | Expressions that sound like you | Pick out a few phrases I use repeatedly. Keep the original wording. Which ones would my friends recognize? |
 
 ### 4. Share one finding if you want to
@@ -91,9 +106,12 @@ Your agent designs a separate page (`share.html`) and a 900 × 1200 poster (`sha
 - **Converted Sogou dictionaries** should be saved as UTF-8 `.txt` files. Put one word and its non-negative integer frequency on each line, separated by a tab. An optional third column can contain pinyin.
 
 ```text
-hydrangea	79
-repotting	53
-cuttings	42
+login	86
+access	63
+screenshot	41
+boxes	38
+deposit	27
+broadband	19
 ```
 
 The dictionary retains a subset of words and frequencies. It cannot reconstruct every keystroke, sentence or date. Counts cannot establish time spent, ability, personality or relationships.
