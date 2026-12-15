@@ -2,47 +2,37 @@
 
 [简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy) · [Noncommercial use only](#license)
 
-## What have I gotten good at? What might I be overlooking?
+## What comes naturally to you now? What might you be overlooking?
 
-You explain things to customers, work through problems with colleagues and look up answers on your own. If you use the same keyboard across those apps, your personal dictionary may hold clues about all three.
+Sometimes your best work gets buried in a line like “Revised the proposal based on feedback.”
 
-**IME Know You** is a skill for AI agents that helps you review your work. Tell your agent about your field, your responsibilities and what you’re trying to achieve. It compares the topics that matter in your role with the words in your dictionary.
-
-- **What comes naturally now?** Which tasks have you handled often enough to know where things can go wrong?
-- **What deserves a closer look?** Which parts of your job matter to your goals but barely show up in your vocabulary, if at all?
-
-And for fun, [whose names has your keyboard learned?](#whose-names-has-my-keyboard-learned) Pick a familiar name and ask if their keyboard knows yours.
+**IME Know You** is a skill that helps your AI agent explore those questions using your input method’s personal dictionary. Tell it what you’re responsible for and what you want to improve. It looks for clues in everyday words, including topics that matter to your work but rarely come up in your vocabulary.
 
 > Supports selected desktop exports from **Sogou, Microsoft, Baidu and QQ Pinyin**. [See how to export your dictionary](#1-export-your-personal-dictionary)
 
-### You know what customers paid. Did they come back?
+### How many drafts come after “final”?
 
-Imagine you run promotions for an online snack shop. You’re also responsible for getting first-time buyers to order again. This fictional example uses a dictionary with frequencies, translated into English. If counts are unavailable, your agent checks which terms appear and asks how you handle the work.
+`Proposal.docx` → `Proposal_final.docx` → `Proposal_final_one_more_change.docx`
 
-| Responsibility | Words and recorded frequencies |
-| --- | --- |
-| Get promotional pricing right | coupon (96), spend threshold (72), final price (58) |
-| Bring new customers back | repeat purchase (2). No entries for “reorder” or “returning customer.” |
+Imagine you turn feedback from several colleagues into one proposal. You’d like to cut down on rewrites. Here’s how a review might go, using a fictional dictionary with the terms translated into English.
 
-**First, check what you know how to do.**
-
-> **Assistant** — When customers can combine a store coupon with a marketplace coupon, how do you check the price at checkout?
+> **Assistant** — “Revise,” “confirm” and “final draft” come up a lot. What did you do the last time two reviewers asked for opposite changes?
 >
-> **You** — I test two carts. One just qualifies for the discount and the other falls a dollar short. Then I compare the prices on the promotion page with what I see at checkout.
+> **You** — One wanted it shorter. The other wanted every detail kept in. I asked how they’d use it. One needed a decision at a meeting. The other needed instructions. So I put the decision on the first page and the steps in an appendix.
 
-That answer tells you something specific about your experience. You know where pricing mistakes can happen and how to catch them before a sale goes live.
+Now you can name the skill behind that one line in your weekly update. **When reviewers disagree, you find out what each person needs to do with the document.**
 
-**Now check what you might be missing.**
-
-> **Assistant** — Of the shoppers who used a coupon on their first order during the last sale, how many bought again within 30 days? Where do you usually check that?
+> **Assistant** — Your dictionary gives “final draft” a frequency of 58 and “first draft” just 2. When did you ask the reviewers how they’d use the proposal?
 >
-> **You** — I always check sales on the day. I’ve never gone back to see who ordered again.
+> **You** — Three drafts in. If I’d known there were two audiences, I’d have split it up from the start.
 
-There’s your next step. Pick a promotion that ended at least 30 days ago. Find the first-time buyers who used a coupon and count how many placed another order within 30 days of their first purchase.
+That gives you a question for your next assignment.
 
-If your answer is “I check that dashboard every week,” move on to another question. **Frequent words don’t establish expertise, and missing words don’t establish neglect.** Check each idea against what you actually do and the results you see.
+**“Who will read this, and what do you want them to do next?”**
 
-[Try it with your role and dictionary](#first-review)
+Maybe you already ask that in person before every draft. Tell your agent and it can explore another possibility. Your dictionary suggests questions. Your experience tells you which ones matter.
+
+[Try it with your dictionary](#first-review) · [Whose names has your keyboard learned?](#whose-names-has-my-keyboard-learned)
 
 ## Install
 
@@ -103,7 +93,7 @@ Ask one question at a time. Check whether I handle these tasks in other ways bef
 
 After checking your dictionary, the agent will ask you to confirm your role. Explain where your responsibilities end so it can focus on the work you own.
 
-> I run promotions for an online snack shop and track repeat purchases. A colleague handles paid ads. What should I look at beyond sales on the day of a promotion?
+> I turn feedback from several colleagues into a proposal. The project lead makes the final call. I’d like fewer rewrites. What should I clarify before I start drafting?
 
 ### 3. Check the private report
 
@@ -142,10 +132,10 @@ Your agent designs a separate page (`share.html`) and a 900 × 1200 poster (`sha
 - **Existing frequency lists** can be UTF-8 `.txt` or `.tsv` files. Separate each word and its non-negative integer frequency with a tab. An optional third column can contain pinyin. This excerpt only illustrates the format. With fewer than 30 distinct words, expect a limited report explaining what remains uncertain.
 
 ```text
-coupon	96
-spend threshold	72
-final price	58
-repeat purchase	2
+revise	96
+confirm	72
+final draft	58
+first draft	2
 ```
 
 The dictionary retains a subset of words and frequencies. It cannot reconstruct every keystroke, sentence or date. Counts cannot establish time spent, ability, personality or relationships.
