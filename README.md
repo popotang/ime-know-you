@@ -2,11 +2,25 @@
 
 [简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy)
 
-**What does your keyboard remember about your work?**
+## What would your keyboard remember that you’d forget to mention?
 
-IME Know You is an Agent Skill that turns your Chinese input method dictionary into a private review of the language you use at work. It looks at recurring words, technical terms and English abbreviations. You can also turn one finding into a poster to share.
+Your weekly updates, messages to family and late-night searches live in different apps. You may have typed them all with the same Chinese input method.
 
-Suppose your dictionary includes 架构 (architecture), 部署 (deployment), 排期 (scheduling) and 评审 (review). Did those terms come from writing code or reviewing engineering plans? Ask the skill to show the evidence for each explanation, then decide which fits your experience.
+Put those words together and you get a personal history of sorts. Some of it would make it into a bio. Some of it might never occur to you to mention.
+
+**IME Know You** is an Agent Skill that turns an exported Chinese input method dictionary into a private report. It finds groups of words worth revisiting, shows their recorded frequencies and asks questions to help you remember the stories behind them. You can start without writing a bio or collecting chat logs.
+
+### Would you put “plant cuttings” in your bio?
+
+Here’s an illustrative conversation based on a synthetic dictionary.
+
+> **AI**　I found 需求 (requirements), 原型 (prototypes) and 排期 (scheduling). But three other words caught my eye. 绣球 (hydrangeas) came up 79 times, 换盆 (repotting) 53 times and 扦插 (plant cuttings) 42 times. How did hydrangeas become part of your life?
+>
+> **You**　They’re my mum’s. She sends me photos and I look things up for her. Come to think of it, so many of our conversations started with those pots on her balcony.
+
+**Your keyboard remembered “plant cuttings.” You remembered your mum’s balcony.**
+
+Which word would make you pause? [Already installed? Try the first prompt.](#2-ask-your-agent)
 
 ## Install
 
@@ -36,41 +50,38 @@ In Sogou IME for macOS, open **搜狗输入法设置 → 我的 → 词库设置
 
 Save the exported `.bin` file in a private folder. The prompt below uses `my-dictionary.bin` as the file name.
 
-### 2. Ask a question
+### 2. Ask your agent
 
 Open the folder containing your dictionary in your agent. Replace the file name below with yours.
 
 ```text
-Use ime-know-you to analyze ./my-dictionary.bin.
-What signs of engineering work and team coordination show up in my vocabulary?
-Start with a private report only.
+Use ime-know-you to analyze ./my-dictionary.bin. Make a private report only.
+Find groups of words I type often but might leave out of a self-introduction.
+Look at work and life outside it. Show the words and their recorded frequencies.
+When several explanations fit, ask me about the story behind the words.
 ```
 
-### 3. Give the skill some context
+The agent checks your data, suggests possible roles, then pauses for you to confirm your industry, role and what you’d like to explore. Correct any guesses that miss the mark. Your question can be about life outside work.
 
-It checks the data quality and suggests up to three possible roles. It then pauses for your industry, role and review goal. Feel free to reject every suggestion.
+> I work in product. I know the work terms well. I’m more curious about interests I once spent time learning about but hardly mention anymore.
 
-> I’m a product manager at a software company. Most of the engineering terms come from design reviews. Which words in my dictionary relate to talking with customers?
+### 3. Read the report and fill in the story
 
-### 4. Open your report
+Open `report.html` to see why the agent grouped certain words together and what else might explain them. Mark each interpretation as a match, a partial match or a miss. You can export your corrections.
 
-In `report.html`, you can trace each interpretation back to specific words and frequencies, read counterevidence and consider other explanations. Mark each finding as a match, a partial match or a miss, then export your corrections.
+If a group of words brings back a memory, tell your agent about it and ask a follow-up.
 
-## Try these follow-ups
+| What you want to revisit | What to ask |
+| --- | --- |
+| A memory worth revisiting | Pick a few words that seem unrelated. Ask me if they might come from the same experience. |
+| Work you forget to mention in a review | I remember the launch. Which words might jog my memory about what I did before and after it? Give me questions I can check against my notes. |
+| Expressions that sound like you | Pick out a few phrases I use repeatedly. Keep the original wording. Which ones would my friends recognize? |
 
-**Explore another question**
+### 4. Share one finding if you want to
 
-> Which words suggest I follow up on customer requests? Separate the strongest evidence from the terms that are easy to misread.
+> Turn the words I picked into a poster. Use only words I’ve cleared for sharing. Leave out names, companies, projects and my job title. Invite my friends to guess the story behind the words.
 
-**Make a share poster**
-
-> Pick one surprising finding and make a playful poster for social media. Leave out names, companies, projects and my job title.
-
-**Change the design without redoing the analysis**
-
-> Keep the findings and numbers. Redesign the poster as a magazine cover around one pair of words. Leave my private report untouched.
-
-Your question guides the narrative and charts in the report. The skill designs the poster separately and produces a share page (`share.html`) and a 900 × 1200 image (`share.png`).
+Your agent designs a separate page (`share.html`) and a 900 × 1200 poster (`share.png`). You can share just the image and keep the full story to yourself.
 
 ## Supported dictionaries
 
@@ -83,7 +94,7 @@ Your question guides the narrative and charts in the report. The skill designs t
 React	42
 ```
 
-Dictionary frequencies cannot tell you how much time you spent on a task or establish your abilities, personality or relationships.
+The dictionary retains a subset of words and frequencies. It cannot reconstruct every keystroke, sentence or date. Counts cannot establish time spent, ability, personality or relationships.
 
 ## Privacy
 
