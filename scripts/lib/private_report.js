@@ -39,7 +39,7 @@ function corrections() {
 
 function renderPrivateReport(data, designPath) {
   const draft = fs.readFileSync(designPath, 'utf8');
-  const result = spawnSync('python3', [path.join(__dirname, 'bind_report.py')], {
+  const result = spawnSync(process.env.IME_PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['-X', 'utf8', path.join(__dirname, 'bind_report.py')], {
     input: JSON.stringify({ data, draft }), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
   });
   if (result.error) throw new Error('报告设计需要 Python 3：' + result.error.message);

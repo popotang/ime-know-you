@@ -13,6 +13,7 @@
 Usage: python3 sogou_bin_parser.py <input.bin> [output.txt]
 """
 
+import json
 import struct
 import sys
 
@@ -65,6 +66,9 @@ def parse(filepath):
     idx_begin, idx_size, word_count, dict_begin, dict_total_size, dict_size = \
         struct.unpack_from("<6I", data, 0x38)
 
+    if (idx_begin < 0x50 or idx_size < word_count * 4 or idx_begin + idx_size > dict_begin
+            or dict_begin + dict_size > len(data) or not word_count):
+        raise ValueError("SGPU 索引或数据区无效")
     results = []
     errors = 0
 
@@ -72,6 +76,8 @@ def parse(filepath):
         try:
             # 从索引表读取词条在字典数据中的偏移
             idx_val = struct.unpack_from("<I", data, idx_begin + 4 * i)[0]
+            if idx_val + 13 > dict_size:
+                raise ValueError()
             word_off = dict_begin + idx_val
 
             # 读取词条数据:
@@ -80,6 +86,8 @@ def parse(filepath):
 
             py_start = word_off + 2 + 2 + 5  # freq(2) + skip(2) + skip(5)
             n = struct.unpack_from("<H", data, py_start)[0]  # 拼音数据字节数
+            if n % 2 or py_start + 4 + n > len(data):
+                raise ValueError()
             py_count = n // 2  # 每个拼音索引占2字节
 
             pys = []
@@ -93,41 +101,44 @@ def parse(filepath):
             # 拼音后面: skip(2B) + word_size(2B) + word_data
             ws_off = py_start + 2 + n
             word_size = struct.unpack_from("<H", data, ws_off)[0]
+            if ws_off + 2 + word_size > dict_begin + dict_size:
+                raise ValueError()
             word_bytes = data[ws_off + 2 : ws_off + 2 + word_size]
 
             # 词数据结构: [2B actual_size] [actual_size bytes UTF-16LE] [2B repeat] [padding]
             actual_size = struct.unpack_from("<H", word_bytes, 0)[0]
+            if not actual_size or actual_size % 2 or actual_size + 2 > len(word_bytes) or len(word_bytes) != word_size:
+                raise ValueError()
             actual_word_bytes = word_bytes[2 : 2 + actual_size]
-            word = actual_word_bytes.decode("utf-16-le", errors="replace")
+            word = actual_word_bytes.decode("utf-16-le")
+            if not word.strip() or any(ord(c) < 32 for c in word):
+                raise ValueError()
 
             py_str = "'".join(pys) if pys else ""
             results.append((word, freq, py_str))
 
-        except Exception as e:
+        except (struct.error, ValueError):
             errors += 1
-            if errors <= 5:
-                print(f"  词条 {i} 解析出错: {e}")
-
+    if not results:
+        raise ValueError("没有有效 SGPU 词条")
     return results, word_count, errors
 
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python3 sogou_bin_parser.py <input.bin> [output.txt]")
-        sys.exit(1)
-
-    input_path = sys.argv[1]
-    output_path = sys.argv[2] if len(sys.argv) > 2 else input_path.rsplit(".", 1)[0] + ".txt"
-
-    results, word_count, errors = parse(input_path)
-
-    with open(output_path, "w", encoding="utf-8") as fout:
-        for word, freq, py_str in results:
-            fout.write(f"{word}\t{freq}\t{py_str}\n")
-
-    print(f"词条数: {word_count}")
-    print(f"转换完成: {len(results)} 条成功, {errors} 条失败")
-    print(f"输出: {output_path}")
+        sys.exit("Usage: python3 sogou_bin_parser.py <input.bin> [output.txt]")
+    output = sys.argv[2] if len(sys.argv) > 2 else sys.argv[1].rsplit(".", 1)[0] + ".txt"
+    try:
+        results, _, errors = parse(sys.argv[1])
+        with open(output, "x", encoding="utf-8", newline="\n") as fout:
+            for word, freq, py_str in results:
+                fout.write(f"{word}\t{freq}\t{py_str}\n")
+    except (OSError, ValueError, struct.error):
+        sys.exit("搜狗 SGPU 词库无效或输出路径不可写")
+    if "--json" in sys.argv[3:]:
+        print(json.dumps(dict(source="sogou", mode="frequency", accepted=len(results), skipped=errors)))
+    else:
+        print(f"转换完成: {len(results)} 条成功, {errors} 条失败")
 
 
 if __name__ == "__main__":

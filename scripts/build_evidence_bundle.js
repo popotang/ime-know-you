@@ -37,7 +37,9 @@ function buildEvidenceBundle(inputPath, options = {}) {
   const frequency = extractFrequency(inputPath, null);
   const personWords = new Set(people.all.map((item) => item.word));
   const noiseWords = new Set(Object.values(noise.noise).flatMap((rule) => rule.examples));
-  const topWords = [...frequency.tiers.high, ...frequency.tiers.mid]
+  const presence = corpus.quality.frequencyMode === 'presence';
+  const candidates = presence ? corpus.entries : [...frequency.tiers.high, ...frequency.tiers.mid];
+  const selectedWords = candidates
     .filter((entry) => entry.word.length > 1 || /[a-z]/i.test(entry.word))
     .filter((entry) => !personWords.has(entry.word) && !noiseWords.has(entry.word))
     .filter((entry) => !TOP_WORD_STOPLIST.has(entry.word))
@@ -48,7 +50,8 @@ function buildEvidenceBundle(inputPath, options = {}) {
     source: { fileName: path.basename(inputPath), uniqueEntries: corpus.quality.uniqueEntries },
     dataQuality: corpus.quality,
     observations: {
-      topWords,
+      topWords: presence ? [] : selectedWords,
+      ...(presence && { sampleWords: selectedWords.map(item => item.word) }),
       industries: rankedSignals(signals.topIndustries),
       functions: rankedSignals(signals.topFunctions),
       english: {
@@ -73,6 +76,7 @@ function buildEvidenceBundle(inputPath, options = {}) {
       forbiddenClaims: [
         '人格或心理诊断', '能力百分比', '未经校准的概率', '词条缺失等于认知缺陷', '人物频次等于关系亲密度',
       ],
+      ...(presence && { frequencyCaution: '仅可比较词条覆盖。样本按字面排序，禁止使用次数、排名、频次差或熟练度评分。' }),
       topWordCaution: '高频词中仍可能包含未识别的姓名、品牌或项目专名；陌生专名必须先让用户确认，不得直接用于人格或岗位推断。',
     },
   };

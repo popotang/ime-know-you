@@ -12,7 +12,7 @@
  */
 
 const fs = require('fs');
-const { loadCorpus } = require('./lib/corpus.js');
+const { loadCorpus, evidenceTag } = require('./lib/corpus.js');
 const { matchTerm, semanticKey } = require('./lib/matcher.js');
 const { contribution, evidenceLevel } = require('./lib/evidence.js');
 const { loadDict } = require('./lib/dicts.js');
@@ -45,7 +45,7 @@ function scanAxis(entries, dict, minFreq) {
 
   for (const entry of entries) {
     const { word, freq } = entry;
-    if (freq < minFreq) continue;
+    if (freq !== null && freq < minFreq) continue;
     if (!word) continue;
 
     for (const [name, entry] of Object.entries(dict)) {
@@ -53,7 +53,7 @@ function scanAxis(entries, dict, minFreq) {
         const { kw, w, mode } = normKw(k);
         if (!kw) continue;
         if (matchTerm(word, { term: kw, mode })) {
-          const value = contribution(freq, w);
+          const value = freq === null ? w : contribution(freq, w);
           const key = semanticKey(word);
           const current = matched[name].get(key);
           if (!current || value > current.contribution) {
@@ -81,8 +81,7 @@ function scanAxis(entries, dict, minFreq) {
       wordCount,
       relativeStrength: Math.round((scores[name] / maxScore) * 100),
       evidenceLevel: evidenceLevel({ evidenceCount: wordCount, score: scores[name], dominance }),
-      evidence: evidenceItems
-        .map((e) => `${e.word}(${e.freq})`),
+      evidence: evidenceItems.map(evidenceTag),
       evidenceDetails: evidenceItems
         .map((e) => ({
           word: e.word,
@@ -110,7 +109,7 @@ function scan(inputPath, minFreq) {
 
   return {
     totalEntries: corpus.quality.uniqueEntries,
-    minFreq,
+    minFreq: corpus.quality.frequencyMode === 'presence' ? null : minFreq,
     dataQuality: corpus.quality,
     industries,
     functions,

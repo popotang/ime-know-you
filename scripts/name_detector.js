@@ -30,10 +30,11 @@ const SUFFIX_MAP = NAME_DICT.suffixMap;
 function detect(inputPath, minFreq) {
   const corpus = loadCorpus(inputPath);
 
+  const presence = corpus.quality.frequencyMode === 'presence';
   const names = [];
 
   for (const { word, freq } of corpus.entries) {
-    if (freq < minFreq) continue;
+    if (!presence && freq < minFreq) continue;
     if (NON_NAME_TERMS.has(word)) continue;
 
     let isPerson = false;
@@ -72,7 +73,7 @@ function detect(inputPath, minFreq) {
         freq,
         candidateType: suffixType,
         candidateConfidence: suffixType === '姓名' ? 'low' : 'high',
-        limitation: '输入法词条只能说明提及频率，不能证明真实身份或关系亲密度。',
+        limitation: '候选称呼不能证明真实身份或关系亲密度。',
       });
     }
   }
@@ -87,8 +88,8 @@ function detect(inputPath, minFreq) {
   return {
     dataQuality: corpus.quality,
     total: names.length,
-    interpretation: '以下仅为可能的人物称呼及提及频率，不代表亲密度、组织关系或真实身份。',
-    mentionBands: {
+    interpretation: presence ? '仅供核对称呼，无法判断提及频率或关系。' : '以下仅为可能的人物称呼及提及频率，不代表亲密度、组织关系或真实身份。',
+    mentionBands: presence ? {} : {
       high: { count: high.length, people: high },
       medium: { count: medium.length, people: medium },
       low: { count: low.length, people: low },

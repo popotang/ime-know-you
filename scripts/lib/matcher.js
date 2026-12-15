@@ -40,45 +40,30 @@ function semanticKey(word) {
   return /[a-z]/i.test(word) ? word.toLocaleLowerCase('en-US') : word;
 }
 
-// 构造词频查找器：给定术语，返回词库中的命中频次（0 表缺失）。
-// mode: exact（全精确）| substring（全双向包含）| auto（中英分治，默认）
-function buildFrequencyLookup(dict, mode) {
-  const entries = Object.entries(dict); // [[word, freq], ...]
-
+// Return the actual matching entry so partial matches can be checked against the source.
+// An absent entry is undefined; a present entry can have a null frequency.
+function buildEntryLookup(entries, mode = 'auto') {
+  const exact = new Map(entries.map(entry => [entry.word, entry]));
   return function match(term) {
-    if (term == null || term === '') return 0;
-
-    if (mode === 'exact') {
-      return dict[term] || 0;
-    }
-
-    if (mode === 'substring') {
-      let best = 0;
-      for (const [w, f] of entries) {
-        if (w === term || w.includes(term) || term.includes(w)) best = Math.max(best, f);
-      }
-      return best;
-    }
-
-    // auto：中英文分治
-    if (isEnglishTerm(term)) {
-      // 英文：大小写不敏感 + 词边界，避免 "rate" 误命中 "generate"
-      const re = new RegExp('\\b' + escapeRegExp(term) + '\\b', 'i');
-      let best = 0;
-      for (const [w, f] of entries) {
-        if (re.test(w)) best = Math.max(best, f);
-      }
-      return best;
-    }
-
-    // 中文：精确 || 词库词包含术语（单向，避免短术语误吞长词库词的反向包含）
-    if (dict[term]) return dict[term];
-    let best = 0;
-    for (const [w, f] of entries) {
-      if (w.includes(term)) best = Math.max(best, f);
+    if (!term) return undefined;
+    if (mode === 'exact') return exact.get(term);
+    const substring = mode === 'substring';
+    const english = !substring && isEnglishTerm(term);
+    if (!substring && !english && exact.has(term)) return exact.get(term);
+    const regex = english ? new RegExp('\\b' + escapeRegExp(term) + '\\b', 'i') : null;
+    let best;
+    for (const entry of entries) {
+      const word = entry.word;
+      const hit = regex ? regex.test(word) : word.includes(term) || (substring && term.includes(word));
+      if (hit && (!best || entry.freq > best.freq)) best = entry;
     }
     return best;
   };
+}
+
+function buildFrequencyLookup(dict, mode) {
+  const lookup = buildEntryLookup(Object.entries(dict).map(([word, freq]) => ({ word, freq })), mode);
+  return term => lookup(term)?.freq ?? 0;
 }
 
 module.exports = {
@@ -87,5 +72,6 @@ module.exports = {
   matchEnglishToken,
   matchTerm,
   semanticKey,
+  buildEntryLookup,
   buildFrequencyLookup,
 };

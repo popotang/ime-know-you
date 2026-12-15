@@ -126,7 +126,9 @@ function renderShareReport(data) {
     '<p class="challenge">你会把输入法养成什么职业角色？</p>' +
     '<div class="archive-id"><span>LANGUAGE ARCHIVE ID · 词库档案号</span><strong>' +
     esc(archiveId(data.collection)) + '</strong></div>' +
-    renderTopWords(data.topPublicWords) +
+    (data.frequencyMode === 'presence'
+      ? '<p>仅展示词条覆盖，无可靠词频。</p>'
+      : renderTopWords(data.topPublicWords)) +
     renderBrand(data.brand) +
     '</main></body></html>';
 }

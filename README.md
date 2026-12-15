@@ -11,11 +11,11 @@ You explain things to customers, work through problems with colleagues and look 
 - **What comes naturally now?** Which tasks have you handled often enough to know where things can go wrong?
 - **What deserves a closer look?** Which parts of your job matter to your goals but barely show up in your vocabulary, if at all?
 
-> **Only Sogou Chinese IME is currently supported.** Before you start, [export your Chinese user dictionary](#1-export-your-sogou-chinese-ime-dictionary) as a `.bin` file.
+> Supports selected desktop exports from **Sogou, Microsoft, Baidu and QQ Pinyin**. [See how to export your dictionary](#1-export-your-personal-dictionary)
 
 ### You know what customers paid. Did they come back?
 
-Imagine you run promotions for an online snack shop. You’re also responsible for getting first-time buyers to order again. Here’s a fictional dictionary excerpt translated into English.
+Imagine you run promotions for an online snack shop. You’re also responsible for getting first-time buyers to order again. This fictional example uses a dictionary with frequencies, translated into English. If counts are unavailable, your agent checks which terms appear and asks how you handle the work.
 
 | Responsibility | Words and recorded frequencies |
 | --- | --- |
@@ -60,27 +60,44 @@ Start a new session after installation. Your agent needs to support Agent Skills
 
 ## First review
 
-### 1. Export your Sogou Chinese IME dictionary
+### 1. Export your personal dictionary
 
-Already have a [supported Sogou dictionary file](#sogou-dictionary-formats)? Skip to step 2.
+Choose your input method and save its personal dictionary to a private folder. If you already have the file, [skip to the prompt](#2-ask-your-agent-to-review-your-work). Menu labels vary across versions.
 
-In Sogou IME settings on macOS, click the **profile icon** at the top left, then open **Dictionary Settings** near the bottom right. In the second row, **Chinese User Dictionary**, click **Export** on the far right.
+| Input method | File to export | Available evidence |
+| --- | --- | --- |
+| Sogou Pinyin | Newer `.bin` backup (`SGPU`) | Words and frequencies |
+| Microsoft Pinyin | Learned vocabulary, `ChsPinyinUDL.dat` | Word coverage |
+| Baidu Pinyin | Desktop personal backup, `.bin` | Coverage of personal Chinese words |
+| QQ Pinyin | Personal dictionary, `.txt` with pinyin, words and frequencies | Words and frequencies |
 
-The illustration below translates the controls into English. The app may show them in Chinese.
+**Microsoft, Baidu and QQ Pinyin on Windows**
 
-<img src="docs/images/sogou-export-macos.en.png" width="640" alt="English guide to the Sogou dictionary dialog. The red arrow points to Export, the last button in the second row.">
+<img src="docs/images/export-windows.en.svg" width="760" alt="Windows export paths for Microsoft learned words, Baidu dictionaries and QQ personal dictionaries.">
 
-Save the exported `.bin` file in a private folder. The prompt below uses `my-dictionary.bin` as the file name.
+The diagram uses English labels. The linked screenshots show the original Chinese interfaces.
+
+- **Microsoft Pinyin** — Open IME Settings → Dictionary and Learning → Export Learned Words. Skip Custom Phrases. [Screenshots](https://jingyan.baidu.com/article/afd8f4de7029b975e286e996.html)
+- **Baidu Pinyin** — Open Toolbox → Settings → Dictionary → Export Dictionary and save the backup. [Screenshots](https://jingyan.baidu.com/article/1876c85234310ac80b1376d6.html)
+- **QQ Pinyin** — Open Properties → Dictionary Settings. Under User Dictionary, click Export and save the Chinese text file. [Official help with screenshots](https://skin.qq.pinyin.cn/help/pinyin05.html)
+
+**Sogou Pinyin on macOS**
+
+In Sogou IME settings, click the profile icon at the top left, then open Dictionary Settings near the bottom right. In the second row, Chinese User Dictionary, click Export on the far right.
+
+<img src="docs/images/sogou-export-macos.en.png" width="640" alt="English illustration of Sogou settings. The red arrow points to Export at the far right of the second row.">
+
+Use a personal export. Public vocabulary packs, mobile backups and custom phrase lists are outside the supported formats.
 
 ### 2. Ask your agent to review your work
 
-Open the folder containing your dictionary in your agent. Replace the file name below with yours.
+Open the folder containing the export in your agent. Replace `my-dictionary.bin` with your file name, such as `ChsPinyinUDL.dat`. The skill detects the format from the contents. You can keep the original extension.
 
 ```text
 Use ime-know-you to analyze ./my-dictionary.bin. Make a private report only.
 First confirm my field, role, responsibilities and current goal. Then use my vocabulary to explore two questions.
 
-1. What tasks might I already know well? Show the words and frequencies. Ask how I handled a recent example.
+1. What tasks might I already know well? Show the words, including frequencies only when available. Ask how I handled a recent example.
 2. What else matters to my goal but rarely or never appears in my dictionary? Check synonyms and abbreviations too.
 
 Ask one question at a time. Check whether I handle these tasks in other ways before suggesting one action to prioritize.
@@ -92,7 +109,7 @@ After checking your dictionary, the agent will ask you to confirm your role. Exp
 
 ### 3. Check the private report
 
-Open `report.html` to see the words, frequencies and alternative explanations behind each observation. Mark each interpretation as a match, a partial match or a miss. You can export your corrections.
+Open `report.html` to see the words and alternative explanations behind each observation. Mark each interpretation as a match, a partial match or a miss. You can export your corrections.
 
 Here are a few questions for other roles.
 
@@ -108,10 +125,11 @@ Here are a few questions for other roles.
 
 Your agent designs a separate page (`share.html`) and a 900 × 1200 poster (`share.png`). You can share just the image and keep the full story to yourself.
 
-## Sogou dictionary formats
+## Supported files and limits
 
-- **Direct import** works with newer Sogou `.bin` exports (`SGPU`). Convert older `SGSG` files to a word frequency list first.
-- **Converted Sogou dictionaries** should be saved as UTF-8 `.txt` files. Put one word and its non-negative integer frequency on each line, separated by a tab. An optional third column can contain pinyin.
+- **Words and frequencies** are available for Sogou `SGPU` and QQ Pinyin text exports with pinyin, word and frequency columns. Values may differ across input methods. Convert older Sogou `SGSG` backups to a frequency list first.
+- **Word coverage only** applies to Microsoft learned vocabulary and Baidu personal Chinese entries. The importer cannot verify usage counts for these formats. You can still explore job-related vocabulary, review questions and create a poster. The skill skips frequency rankings, counts per word and differences between counts.
+- **Existing frequency lists** can be UTF-8 `.txt` or `.tsv` files. Separate each word and its non-negative integer frequency with a tab. An optional third column can contain pinyin. This excerpt only illustrates the format. With fewer than 30 distinct words, expect a limited report explaining what remains uncertain.
 
 ```text
 coupon	96

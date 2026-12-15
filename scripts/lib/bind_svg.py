@@ -41,10 +41,16 @@ def bind(payload):
         used.add(key)
         kind, _, name = key.partition(":")
         if kind in ("word", "freq") and name in words:
-            return name if kind == "word" else format(words[name], ",")
+            if kind == "word":
+                return name
+            if words[name] is None:
+                raise ValueError("无可靠词频，不能引用 freq")
+            return format(words[name], ",")
         if kind == "gap":
             pair = name.split("|")
             if len(pair) == 2 and all(w in words for w in pair):
+                if any(words[w] is None for w in pair):
+                    raise ValueError("无可靠词频，不能引用 gap")
                 return format(abs(words[pair[0]] - words[pair[1]]), ",")
         if key in fields and fields[key] != "":
             return format(fields[key], ",") if isinstance(fields[key], int) else fields[key]

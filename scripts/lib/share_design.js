@@ -9,6 +9,7 @@ function buildBrief(share) {
   const { headline, roleLabel, insights, publicWords, publicTitle, collection, activeDomains,
     professionalWordCount, signals, brand } = share;
   return {
+    frequencyMode: share.frequencyMode,
     headline, roleLabel, insights, publicTitle, publicWords,
     entries: collection.entries, activeDomains, professionalWordCount, signals,
     brand: brand.enabled ? {
@@ -19,7 +20,7 @@ function buildBrief(share) {
 }
 
 function renderDesign(designPath, brief, brand, sensitive) {
-  const result = spawnSync('python3', [path.join(__dirname, 'bind_svg.py')], {
+  const result = spawnSync(process.env.IME_PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['-X', 'utf8', path.join(__dirname, 'bind_svg.py')], {
     input: JSON.stringify({
       svg: fs.readFileSync(designPath, 'utf8'), brief, sensitive: [...sensitive], qr: brand.qrDataUrl,
     }),

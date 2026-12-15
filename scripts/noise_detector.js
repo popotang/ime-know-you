@@ -125,6 +125,10 @@ function analyze(inputPath) {
     freq1Percent: ((stats.lowValue.freq1 / stats.total) * 100).toFixed(1) + '%',
   };
 
+  if (corpus.quality.frequencyMode === 'presence') {
+    delete stats.lowValue;
+    delete stats.summary.freq1Percent;
+  }
   return stats;
 }
 

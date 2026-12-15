@@ -72,12 +72,19 @@ function buildShareMetrics(data) {
     });
   });
 
+  const presence = data.methodology?.quality?.frequencyMode === 'presence';
   const publicCandidates = new Map();
   ((data.privacy && data.privacy.publicWords) || []).forEach((tag, index) => {
     const parsed = parseEvidenceTag(tag);
     if (!parsed.word || sensitiveWords.has(parsed.word) || containsSensitive(parsed.word, sensitiveWords)) return;
-    if (!Number.isSafeInteger(parsed.freq) || parsed.freq < 0) return;
     const key = semanticKey(parsed.word);
+    if (presence) {
+      if (parsed.freq === undefined && !publicCandidates.has(key)) {
+        publicCandidates.set(key, { word: parsed.word, freq: null });
+      }
+      return;
+    }
+    if (!Number.isSafeInteger(parsed.freq) || parsed.freq < 0) return;
     const existing = publicCandidates.get(key);
     if (!existing) {
       publicCandidates.set(key, { word: parsed.word, freq: parsed.freq, index });
@@ -85,11 +92,11 @@ function buildShareMetrics(data) {
     }
     existing.freq = Math.max(existing.freq, parsed.freq);
   });
-  const publicWords = [...publicCandidates.values()]
-    .sort((a, b) => b.freq - a.freq || a.index - b.index)
-    .map(({ word, freq }) => ({ word, freq }));
+  const candidates = [...publicCandidates.values()];
+  if (!presence) candidates.sort((a, b) => b.freq - a.freq || a.index - b.index);
+  const publicWords = candidates.map(({ word, freq }) => ({ word, freq }));
 
-  const topPublicWords = publicWords.slice(0, 3);
+  const topPublicWords = presence ? [] : publicWords.slice(0, 3);
 
   return {
     publicWords,

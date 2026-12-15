@@ -13,6 +13,12 @@ const { loadCorpus } = require('./lib/corpus.js');
 function extract(inputPath, outputDir) {
   const corpus = loadCorpus(inputPath);
 
+  if (corpus.quality.frequencyMode === 'presence') {
+    return {
+      stats: { total: corpus.quality.uniqueEntries, dataQuality: corpus.quality, available: false },
+      tiers: null,
+    };
+  }
   const tiers = {
     high: [],    // freq >= 100
     mid: [],     // freq 21-99

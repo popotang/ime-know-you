@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 344" width="840" height="344" role="img">
+  <title>Windows 个人词库导出路径</title>
+  <rect width="840" height="344" rx="16" fill="#f2f5fb"/>
+  <g font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,sans-serif">
+    <g transform="translate(16 16)">
+      <rect width="808" height="96" rx="11" fill="white"/>
+      <g transform="translate(18 21)" fill="none" stroke="#2052ae" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="54" height="54" rx="12" fill="#edf4ff" stroke="none"/>
+        <path d="M13 19v-4h27v4M26.5 15v18M20 33h13M12 40h30"/>
+      </g>
+      <text x="90" y="39" fill="#172848" font-weight="700" font-size="22">微软拼音</text>
+      <text x="90" y="69" fill="#42546e" font-size="18">输入法设置   ›   词库和自学习</text>
+      <g transform="translate(568 13)">
+        <rect width="222" height="41" rx="7" fill="#164abe"/>
+        <path d="M19 26v5h16v-5m-8-16v14m-5-5 5 5 5-5" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="126" y="27" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">导出自学习词汇</text>
+        <text x="111" y="67" text-anchor="middle" fill="#3e526d" font-size="16" font-family="Consolas,monospace">ChsPinyinUDL.dat</text>
+      </g>
+    </g>
+    <g transform="translate(16 124)">
+      <rect width="808" height="96" rx="11" fill="white"/>
+      <g transform="translate(18 21)" fill="none" stroke="#2052ae" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="54" height="54" rx="12" fill="#edf4ff" stroke="none"/>
+        <path d="M13 19v-4h27v4M26.5 15v18M20 33h13M12 40h30"/>
+      </g>
+      <text x="90" y="39" fill="#172848" font-weight="700" font-size="22">百度拼音</text>
+      <text x="90" y="69" fill="#42546e" font-size="18">工具箱   ›   设置属性   ›   词库</text>
+      <g transform="translate(568 13)">
+        <rect width="222" height="41" rx="7" fill="#164abe"/>
+        <path d="M19 26v5h16v-5m-8-16v14m-5-5 5 5 5-5" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="126" y="27" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">导出词库</text>
+        <text x="111" y="67" text-anchor="middle" fill="#3e526d" font-size="16" font-family="Consolas,monospace">.bin</text>
+      </g>
+    </g>
+    <g transform="translate(16 232)">
+      <rect width="808" height="96" rx="11" fill="white"/>
+      <g transform="translate(18 21)" fill="none" stroke="#2052ae" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="54" height="54" rx="12" fill="#edf4ff" stroke="none"/>
+        <path d="M13 19v-4h27v4M26.5 15v18M20 33h13M12 40h30"/>
+      </g>
+      <text x="90" y="39" fill="#172848" font-weight="700" font-size="22">QQ 拼音</text>
+      <text x="90" y="69" fill="#42546e" font-size="18">属性设置   ›   词库设置   ›   用户词库</text>
+      <g transform="translate(568 13)">
+        <rect width="222" height="41" rx="7" fill="#164abe"/>
+        <path d="M19 26v5h16v-5m-8-16v14m-5-5 5 5 5-5" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="126" y="27" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">导出</text>
+        <text x="111" y="67" text-anchor="middle" fill="#3e526d" font-size="16" font-family="Consolas,monospace">.txt</text>
+      </g>
+    </g>
+  </g>
+</svg>

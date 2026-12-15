@@ -19,8 +19,8 @@
  */
 
 const fs = require('fs');
-const { loadCorpus } = require('./lib/corpus.js');
-const { buildFrequencyLookup } = require('./lib/matcher.js');
+const { loadCorpus, evidenceTag } = require('./lib/corpus.js');
+const { buildEntryLookup } = require('./lib/matcher.js');
 
 function loadTopics(path) {
   const raw = JSON.parse(fs.readFileSync(path, 'utf8'));
@@ -46,30 +46,20 @@ function loadTopics(path) {
 function scan(inputPath, topics, mode) {
   const corpus = loadCorpus(inputPath);
 
-  const dict = {};
-  for (const { word, freq } of corpus.entries) dict[word] = freq;
-  const match = buildFrequencyLookup(dict, mode);
-
-  const results = {};
+  const match = buildEntryLookup(corpus.entries, mode);
+  const results = Object.create(null);
   for (const t of topics) {
-    const cnHits = [];
-    const cnMisses = [];
-    for (const w of t.chinese) {
-      const freq = match(w);
-      if (freq > 0) cnHits.push({ word: w, freq });
-      else cnMisses.push(w);
+    const terms = [...(t.chinese || []), ...(t.english || [])];
+    const hits = [];
+    const misses = [];
+    for (const term of terms) {
+      const entry = match(term);
+      if (entry && entry.freq !== 0) hits.push(entry);
+      else misses.push(term);
     }
 
-    const enHits = [];
-    const enMisses = [];
-    for (const w of t.english) {
-      const freq = match(w);
-      if (freq > 0) enHits.push({ word: w, freq });
-      else enMisses.push(w);
-    }
-
-    const totalChecked = t.chinese.length + t.english.length;
-    const totalHit = cnHits.length + enHits.length;
+    const totalChecked = terms.length;
+    const totalHit = hits.length;
     const visibilityScore = totalChecked > 0 ? Math.round((totalHit / totalChecked) * 100) : 0;
     const visibilityLevel = visibilityScore >= 60 ? 'visible' : visibilityScore >= 25 ? 'partial' : 'low';
     const topicEvidenceLevel = totalHit >= 4 || visibilityScore >= 50
@@ -80,7 +70,7 @@ function scan(inputPath, topics, mode) {
           ? 'weak'
           : 'insufficient';
 
-    const significantHits = [...cnHits, ...enHits].filter((h) => h.freq >= 10);
+    const significantCount = corpus.quality.frequencyMode === 'presence' ? null : hits.filter(h => h.freq >= 10).length;
 
     results[t.topic] = {
       severity: t.severity,
@@ -90,9 +80,9 @@ function scan(inputPath, topics, mode) {
       visibilityScore,
       visibilityLevel,
       evidenceLevel: topicEvidenceLevel,
-      observedTerms: [...cnHits, ...enHits].map((h) => `${h.word}(${h.freq})`),
-      unseenTerms: [...cnMisses, ...enMisses],
-      significantCount: significantHits.length,
+      observedTerms: [...new Set(hits.map(evidenceTag))],
+      unseenTerms: misses,
+      significantCount,
       limitation: '词库中未出现某个术语，只能说明它在当前输入法数据中低可见，不能证明用户不了解或不关注。',
     };
   }

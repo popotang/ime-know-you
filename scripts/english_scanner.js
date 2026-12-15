@@ -12,7 +12,7 @@
  */
 
 const fs = require('fs');
-const { loadCorpus } = require('./lib/corpus.js');
+const { loadCorpus, evidenceTag } = require('./lib/corpus.js');
 const { matchEnglishToken, semanticKey } = require('./lib/matcher.js');
 
 // 英文术语分类词典见 dicts/zh-CN/english-categories.json，维护规范见 dicts/README.md
@@ -23,7 +23,7 @@ function scan(inputPath, minFreq) {
   const corpus = loadCorpus(inputPath);
   const semanticEntries = new Map();
   for (const entry of corpus.entries) {
-    if (entry.freq < minFreq || !/[a-zA-Z]/.test(entry.word)) continue;
+    if ((entry.freq !== null && entry.freq < minFreq) || !/[a-zA-Z]/.test(entry.word)) continue;
     const key = semanticKey(entry.word);
     const current = semanticEntries.get(key);
     if (!current || entry.freq > current.freq) semanticEntries.set(key, entry);
@@ -65,19 +65,21 @@ function scan(inputPath, minFreq) {
   uncategorized.sort((a, b) => b.freq - a.freq);
 
   // Compute stats
+  const total = list => corpus.quality.frequencyMode === 'presence' ? null :
+    list.reduce((sum, item) => sum + item.freq, 0);
   const summary = {
     totalEnglishEntries: englishWords.length,
-    totalEnglishFreq: englishWords.reduce((s, e) => s + e.freq, 0),
+    totalEnglishFreq: total(englishWords),
     categories: {},
-    topUncategorized: uncategorized.slice(0, 20).map(e => `${e.word}(${e.freq})`),
+    topUncategorized: uncategorized.slice(0, 20).map(evidenceTag),
   };
 
   for (const [cat, entries] of Object.entries(categorized)) {
     if (entries.length > 0) {
       summary.categories[cat] = {
         count: entries.length,
-        totalFreq: entries.reduce((s, e) => s + e.freq, 0),
-        top: entries.slice(0, 10).map(e => `${e.word}(${e.freq})`),
+        totalFreq: total(entries),
+        top: entries.slice(0, 10).map(evidenceTag),
       };
     }
   }
@@ -85,9 +87,9 @@ function scan(inputPath, minFreq) {
   return {
     dataQuality: corpus.quality,
     summary,
-    allEnglish: englishWords.map(e => `${e.word}(${e.freq})`),
+    allEnglish: englishWords.map(evidenceTag),
     byCategory: categorized,
-    uncategorized: uncategorized.map(e => `${e.word}(${e.freq})`),
+    uncategorized: uncategorized.map(evidenceTag),
   };
 }
 

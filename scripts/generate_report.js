@@ -99,6 +99,12 @@ function validateEvidenceWords(data, wordSource) {
   const wordMap = toWordMap(corpus);
   const errors = [];
   if (data.meta?.uniqueEntries !== corpus.quality.uniqueEntries) errors.push('去重词条数与词库不符');
+  const mode = corpus.quality.frequencyMode;
+  const declared = data.methodology?.quality?.frequencyMode ?? 'frequency';
+  if (declared !== mode) errors.push('报告的 methodology.quality.frequencyMode 与原始词库模式不一致');
+  if (mode === 'presence' && data.people?.candidates?.some(item => item.freq != null)) {
+    errors.push('词条覆盖模式不能提供人物频次');
+  }
   const tags = [];
   (data.insights || []).forEach((item) => tags.push(...(item.supportingEvidence || [])));
   for (const axis of ['industries', 'functions']) {
@@ -111,7 +117,8 @@ function validateEvidenceWords(data, wordSource) {
   for (const tag of tags) {
     const { word, freq } = parseTag(tag);
     const entry = wordMap.get(word);
-    if (!entry) errors.push(`证据词“${word}”不在词库`);
+    if (mode === 'presence' && freq !== undefined) errors.push('词条覆盖模式不能提供词频标签');
+    else if (!entry) errors.push(`证据词“${word}”不在词库`);
     else if (freq !== undefined && entry.freq !== freq) errors.push(`证据词“${word}”频次不符：data=${freq}, corpus=${entry.freq}`);
   }
   return errors;
@@ -137,6 +144,7 @@ function buildShareData(data, brand = { enabled: false }) {
   const metrics = buildShareMetrics(data);
 
   return {
+    frequencyMode: data.methodology?.quality?.frequencyMode ?? 'frequency',
     headline: redactText(data.privacy.publicHeadline, sensitive),
     roleLabel: redactText(data.privacy.publicRole, sensitive),
     insights: selected,
@@ -161,6 +169,10 @@ function generate({ dataPath, outputPath, reportDesignPath, validate = false, sh
   const errors = validateSchema(data);
   if (wordSource && !errors.length) errors.push(...validateEvidenceWords(data, wordSource));
   if (errors.length) throw new Error(`报告数据校验失败：\n${errors.map((item) => `- ${item}`).join('\n')}`);
+  if (data.methodology.quality?.frequencyMode === 'presence') {
+    const note = '本次仅分析词条覆盖，没有可靠词频，无法判断使用次数。';
+    if (!data.methodology.limitations.includes(note)) data.methodology.limitations.push(note);
+  }
   if (shareImagePath && !shareOutputPath) throw new Error('生成分享图时必须同时提供 --share-output');
   if (!wordSource) throw new Error('请提供 --word-source 回查词库');
   if (Boolean(outputPath) !== Boolean(reportDesignPath)) throw new Error('请同时提供 --report-design <draft.html> 和 --output <report.html>');
