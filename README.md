@@ -1,92 +1,76 @@
 # IME Know You
 
-[简体中文](README.zh-CN.md) · [Workflow](SKILL.md) · [Privacy](#privacy-and-limits) · [Contributing](#contributing)
+[简体中文](README.zh-CN.md) · [Install](#install) · [First review](#first-review) · [Privacy](#privacy)
 
-**What does your input method remember about your work?** A personal dictionary might contain both engineering terms and the language of team coordination. Were you writing code, reviewing plans or coordinating a release? Explore the evidence and decide which explanation fits.
+**What does your keyboard remember about your work?**
 
-This skill works with Claude Code and Codex. It focuses on Chinese workplace vocabulary, including English terms and abbreviations. Local scripts parse the dictionary, count words and check the evidence. The agent uses your question to write and design a private review and, optionally, a separate poster for sharing.
+IME Know You is a **Claude Code and Codex skill** that turns your Chinese input method dictionary into a private review of the language you use at work. It looks at recurring words, technical terms and English abbreviations. You can also turn one finding into a poster to share.
 
-## Quick start
+Suppose your dictionary includes 架构 (architecture), 部署 (deployment), 排期 (scheduling) and 评审 (review). Did those terms come from writing code or reviewing engineering plans? Ask the skill to show the evidence for each explanation, then decide which fits your experience.
 
-### 1. Install
+## Install
 
-Use Node.js 18+ and Python 3. Core analysis and HTML generation require no third-party packages. [Download the source](https://github.com/popotang/ime-know-you/archive/refs/heads/main.zip) and open the extracted folder, or clone the repository.
-
-```bash
-git clone https://github.com/popotang/ime-know-you.git
-cd ime-know-you
-```
-
-On macOS or Linux, choose the destination for your client. The copy stops if the destination already exists so you can review the existing installation.
+Run this once in your terminal to install the skill for Claude Code and Codex.
 
 ```bash
-# Codex
-target="$HOME/.agents/skills/ime-know-you"
-# For Claude Code, use the next line instead
-# target="$HOME/.claude/skills/ime-know-you"
-
-mkdir -p "$(dirname "$target")"
-mkdir "$target" && cp -R SKILL.md scripts assets config dicts docs references "$target/"
+npx skills add popotang/ime-know-you -g -a claude-code -a codex
 ```
 
-You can also copy those files and folders manually. Start a new session after installation. For optional local PNG rendering, run `npm install --no-save --no-package-lock sharp@0.33.5` in the installed skill directory or use Chrome/Chromium.
+If you use just one client, keep only its flag, either `-a claude-code` or `-a codex`. Start a new session after installation.
 
-### 2. Prepare your input
+You’ll need Node.js 18+ and Python 3. Chrome, Chromium or sharp is only needed for PNG export.
 
-Keep your personal files in a separate private working directory outside this repository.
+## First review
 
-| Input | Requirements |
-|---|---|
-| Sogou IME personal dictionary | Export a `.bin` file from the dictionary settings. The parser supports the `SGPU` header only. Convert legacy `SGSG` files to text first |
-| Other IMEs or your own word list | UTF-8 text with one entry per line. Separate the word, non-negative integer frequency and optional pinyin with tabs |
+**1. Export your dictionary.** In Sogou IME, export your personal dictionary from the dictionary settings. Save the `.bin` file in a private folder. Other input methods can use a [word frequency list](#supported-dictionaries).
 
-Duplicate entries keep their maximum frequency. Counts reflect the dictionary's records. They cannot tell you how many times you typed a word or how much time you spent on an activity.
-
-### 3. Ask the agent
-
-Start your client in the private working directory. Adapt the file name and question to your situation.
+**2. Ask a question.** Open Claude Code or Codex in that folder. Replace the file name below with yours.
 
 ```text
-Use ime-know-you to analyze ./words.bin and save results in ./output/.
-What evidence of both technical work and team coordination appears in my vocabulary?
-Show me the data quality and possible roles first. Wait for my confirmation.
-Then create a private review and a de-identified share poster. Keep the editable drafts.
+Use ime-know-you to analyze ./my-dictionary.bin.
+What signs of engineering work and team coordination show up in my vocabulary?
+Start with a private report only.
 ```
 
-The agent pauses to confirm your industry, role and review goal. You can reject every suggestion. Request a private report only to skip the poster. To redesign the poster later, point the agent at the existing analysis data and dictionary.
+**3. Give the skill some context.** It checks the data quality and suggests up to three possible roles. It then pauses for your industry, role and review goal. Feel free to reject every suggestion.
 
-## What you get
+> I’m a product manager at a software company. Most of the engineering terms come from design reviews. Which words in my dictionary relate to talking with customers?
 
-| File | Purpose |
-|---|---|
-| `report.html` | An offline private review with supporting evidence, counterevidence, alternatives and limitations. Mark each interpretation as accurate, partly accurate or inaccurate and export your corrections |
-| `share.html`, `share.png` | A standalone page and a 900×1200 poster. Review the wording, numbers and identifying details before posting |
-| `report-design.html`, `design.svg` | Editable drafts with references to the underlying data |
-| `data.json`, `evidence_bundle.json`, `share-brief.json` | Analysis records, evidence and filtered material for the poster. Keep these working files private |
+**4. Open your report.** In `report.html`, you can trace each interpretation back to specific words and frequencies, read counterevidence and consider other explanations. Mark each finding as a match, a partial match or a miss, then export your corrections.
 
-The agent chooses the narrative, charts and layout for each review. The poster highlights one finding from the approved material. The command-line tools validate and bind data to the drafts. They do not make model calls or create designs on their own.
+## Try these follow-ups
 
-## Privacy and limits
+**Explore another question**
 
-- Analyze only dictionaries you own or have permission to use. The raw file is processed locally. The evidence seen by the agent can still include names, projects and word counts. Check your model provider's and organization's data policies before using a hosted model.
-- The sharing workflow uses an allowlist and filters known names and sensitive terms. It can miss identifying details. Keep the private report, drafts, raw files, corrections and full output directory private. Collapsed content is readable in the source.
-- Corrections use browser storage when available. Export them if you need a permanent copy. Vocabulary alone cannot establish personality, ability, employment, relationships or knowledge gaps. Do not use this tool for hiring, performance, medical or credit decisions.
-- Use minimal synthetic inputs in issues. Remove private words and paths from error messages before posting.
+> Which words suggest I follow up on customer requests? Separate the strongest evidence from the terms that are easy to misread.
 
-## Contributing
+**Make a share poster**
 
-```bash
-npm run verify                     # Syntax checks and all tests
-npm run smoke                      # Private report and poster workflows
-npm pack --dry-run --ignore-scripts # Inspect the distribution file list
+> Pick one surprising finding and make a playful poster for social media. Leave out names, companies, projects and my job title.
+
+**Change the design without redoing the analysis**
+
+> Keep the findings and numbers. Redesign the poster as a magazine cover around one pair of words. Leave my private report untouched.
+
+Your question guides the narrative and charts in the report. The skill designs the poster separately and produces a share page (`share.html`) and a 900 × 1200 image (`share.png`).
+
+## Supported dictionaries
+
+- **Sogou IME** exports in the newer `SGPU` format are supported. Convert older `SGSG` files to text first.
+- **Other input methods** can supply a UTF-8 `.txt` file. Put one word and its non-negative integer frequency on each line, separated by a tab. An optional third column can contain pinyin.
+
+```text
+需求评审	128
+部署	86
+React	42
 ```
 
-Tests use temporary synthetic data. No personal dictionary, model account or browser is needed. See the [parser contract](docs/parser-contract.md) and [dictionary guide](dicts/README.md) to extend input formats or vocabulary.
+Dictionary frequencies cannot tell you how much time you spent on a task or establish your abilities, personality or relationships.
 
-- [Agent workflow and commands](SKILL.md) · [Data and design contract](docs/report-contract.md)
-- [Private review criteria](references/private-report.md) · [Finding a story](references/insight-methodology.md) · [Art direction](references/creative-direction.md) · [Poster checks](references/design-principles.md)
-- [Optional branding](config/share-brand.json) is off by default. Copy the configuration to your working directory to set a brand, article URL and QR code. Image paths resolve relative to that configuration file.
+## Privacy
 
-## License and credits
+Use a dictionary you own or have permission to analyze. Local scripts parse the raw dictionary. The evidence your AI sees may still include names, projects and word counts. Before using a hosted model, check that you can share this information with the provider.
 
-[MIT](LICENSE). The Sogou SGPU parser and pinyin index table draw on SougouBinParser from [imewlconverter](https://github.com/studyzy/imewlconverter).
+**Keep the private report to yourself.** The poster uses only material selected for sharing. Filters can miss identifying details, so review the finished image before posting. Keep your dictionary, corrections and full output folder private.
+
+[How it works](SKILL.md) · [Contributing](docs/contributing.md) · [MIT license](LICENSE) · Sogou parser based on [imewlconverter](https://github.com/studyzy/imewlconverter)
