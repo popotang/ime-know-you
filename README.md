@@ -38,6 +38,8 @@ Start a new session after installation. Your agent needs to support Agent Skills
 
 ### 1. Export your personal dictionary
 
+Can’t find the file? Tell your agent which keyboard and operating system you use. Try “I use Microsoft Pinyin on Windows. Help me export my personal dictionary.”
+
 Choose your input method and save its personal dictionary to a private folder. If you already have the file, [skip to the prompt](#2-ask-your-agent-to-review-your-work). Menu labels vary across versions.
 
 | Input method | File to export | Available evidence |

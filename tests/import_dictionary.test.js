@@ -17,9 +17,9 @@ function workspace(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ime-import-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const file = name => path.join(dir, name);
-  function run(input, output) {
+  function run(...args) {
     return spawnSync(process.env.IME_PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
-      ['-X', 'utf8', 'scripts/parsers/import_dictionary.py', input, output], { encoding: 'utf8' });
+      ['-X', 'utf8', 'scripts/parsers/import_dictionary.py', ...args], { encoding: 'utf8' });
   }
   function convert(name, bytes) {
     const input = file(name);
@@ -111,6 +111,28 @@ test('Microsoft UDL handles an invalid record without losing alignment', t => {
   assert.equal(result.corpus.quality.duplicateRows, 1);
   assert.equal(result.corpus.entries.length, 2);
   assert.ok(result.corpus.entries.every(e => e.freq === null));
+});
+
+test('missing exports get actionable guidance before any output is created', t => {
+  const { run, file } = workspace(t);
+  const output = file('new/parsed.txt');
+  const missing = file('私人词库.bin');
+  for (const [result, reason] of [
+    [run(), /请提供个人词库文件的路径/],
+    [run(missing, output), /未找到指定文件/],
+    [run(file('.')), /文件夹/],
+  ]) {
+    assert.notEqual(result.status, 0);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, reason);
+    assert.match(result.stderr, /搜狗.*百度.*微软.*ChsPinyinUDL.*QQ/);
+    assert.doesNotMatch(result.stderr, /私人词库|ime-import-|Traceback/);
+  }
+  fs.writeFileSync(missing, '');
+  const empty = run(missing, output);
+  assert.notEqual(empty.status, 0);
+  assert.match(empty.stderr, /文件为空.*重新导出/);
+  assert.equal(fs.existsSync(file('new')), false);
 });
 
 test('rejects unsupported, damaged, empty and mixed inputs without overwriting', t => {

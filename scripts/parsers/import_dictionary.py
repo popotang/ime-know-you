@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import struct
 import subprocess
 import sys
@@ -17,6 +18,8 @@ MS_HEADER = bytes.fromhex("55 aa 88 81 02 00 60 00 55 aa 55 aa")
 MS_OFFSET, MS_SIZE = 0x2400, 60
 QQ_ROW = re.compile(r"([a-zA-ZüÜv:]+(?:'[a-zA-ZüÜv:]+)*)[ \t]+(\S+)[ \t]+([0-9]+)(?:,.*)?")
 MAX_FREQ = 9007199254740991  # Number.MAX_SAFE_INTEGER
+INPUT_HINT = ("请提供个人词库文件的路径。还没导出？请先从桌面输入法导出个人词库"
+              "（搜狗或百度 .bin、微软 ChsPinyinUDL.dat、QQ 拼音 .txt），也可使用 .tsv 词频表。")
 
 
 def microsoft_rows(raw):
@@ -120,9 +123,22 @@ def normalize(raw, output):
     return dict(source=source, mode=mode, accepted=accepted, skipped=skipped)
 
 
-def convert(source, destination):
-    if not source.is_file():
-        raise ValueError("请选择本地词库文件")
+def convert(source, destination=None):
+    try:
+        info = source.stat()
+    except (FileNotFoundError, NotADirectoryError):
+        raise ValueError("未找到指定文件，请核对文件名和位置。" + INPUT_HINT) from None
+    except PermissionError:
+        raise ValueError("无法访问词库，请检查读取权限或提供可读取的副本。") from None
+    if stat.S_ISDIR(info.st_mode):
+        raise ValueError("收到的是文件夹，请指定其中的词库文件。" + INPUT_HINT)
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError("请选择具体文件。" + INPUT_HINT)
+    if not info.st_size:
+        raise ValueError("词库文件为空，请重新导出个人词库。")
+    if destination is None:
+        suffix = ".normalized.txt" if source.suffix.lower() == ".txt" else ".txt"
+        destination = source.with_suffix(suffix)
     if destination.exists() or destination.is_symlink():
         raise ValueError("输出文件已存在，请指定新的输出路径")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -158,12 +174,13 @@ def private_file(path, flags):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path)
+    parser.add_argument("input", type=Path, nargs="?", help=INPUT_HINT)
     parser.add_argument("output", type=Path, nargs="?")
     args = parser.parse_args()
+    if args.input is None:
+        parser.error(INPUT_HINT)
     try:
-        suffix = ".normalized.txt" if args.input.suffix.lower() == ".txt" else ".txt"
-        print(json.dumps(convert(args.input, args.output or args.input.with_suffix(suffix))))
+        print(json.dumps(convert(args.input, args.output)))
     except (ValueError, OSError) as exc:
         message = exc.strerror if isinstance(exc, OSError) else str(exc)
         sys.exit(f"词库导入失败: {message}")
